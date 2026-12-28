@@ -1,0 +1,54 @@
+---
+import { stack } from "../data/stack";
+import { useTranslations, type Lang } from "../i18n/ui";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const half = Math.ceil(stack.length / 2);
+const rows = [
+  { items: stack.slice(0, half), reverse: false },
+  { items: stack.slice(half), reverse: true },
+];
+---
+
+<section id="stack" aria-labelledby="stack-title" class="py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading id="stack-title" title={t("stack.title")} subtitle={t("stack.subtitle")} />
+  </div>
+
+  <!-- Accessible list for screen readers; the animated rows are decorative. -->
+  <ul class="sr-only">
+    {stack.map((tech) => <li>{tech.name}</li>)}
+  </ul>
+
+  <div
+    aria-hidden="true"
+    class="reveal grid gap-4 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]"
+  >
+    {
+      rows.map((row) => (
+        <div class="marquee overflow-hidden">
+          <div
+            class:list={[
+              "marquee-track flex w-max animate-marquee gap-4",
+              row.reverse && "[animation-direction:reverse]",
+            ]}
+          >
+            {[...row.items, ...row.items, ...row.items, ...row.items].map((tech) => (
+              <div class="flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-surface px-5 py-3.5 shadow-[0_1px_0_var(--color-line-2)]">
+                <img src={tech.icon} alt="" width="28" height="28" loading="lazy" class="size-7" />
+                <span class="text-sm font-medium whitespace-nowrap text-ink-2">{tech.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

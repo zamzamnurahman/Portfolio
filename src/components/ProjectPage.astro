@@ -1,0 +1,184 @@
+---
+import Base from "../layouts/Base.astro";
+import { projects, type Project } from "../data/projects";
+import { homePath, projectPath, useTranslations, type Lang } from "../i18n/ui";
+import ProjectSection from "./ProjectSection.astro";
+import Draft from "./Draft.astro";
+import Footer from "./Footer.astro";
+import Navbar from "./Navbar.astro";
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = useTranslations(lang);
+const { detail } = project;
+const path = `projects/${project.slug}/`;
+const next = projects[(projects.indexOf(project) + 1) % projects.length];
+const dev = import.meta.env.DEV;
+---
+
+<Base
+  lang={lang}
+  title={`${project.title} | Zamzam Nurahman`}
+  description={project.description[lang]}
+  path={path}
+>
+  <Navbar lang={lang} path={path} />
+  <main class="container-page pt-28 sm:pt-36">
+    <a href={`${homePath(lang)}#projects`} class="text-sm font-medium text-ink-3 underline-offset-4 hover:text-ink hover:underline">
+      ← {t("project.back")}
+    </a>
+
+    <header class="mt-8">
+      <h1 class="text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">{project.title}</h1>
+      <p class="mt-4 max-w-2xl text-lg text-pretty text-ink-3 sm:text-xl">{project.description[lang]}</p>
+      <p class="mt-5 text-sm text-ink-3">
+        {project.tags.join(", ")}
+        {
+          project.link && (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="ml-4 font-semibold text-accent-ink underline underline-offset-4"
+            >
+              {t("project.visit")} ↗
+            </a>
+          )
+        }
+      </p>
+    </header>
+
+    <div
+      class="mt-10 mb-14 grid place-items-center overflow-hidden rounded-3xl p-6 sm:p-12"
+      style={`background:${project.tint}`}
+    >
+      <img
+        src={project.image}
+        alt={t("project.imageAlt").replace("{title}", project.title)}
+        class="max-h-[22rem] max-w-full object-contain sm:max-h-[32rem]"
+      />
+    </div>
+
+    <ProjectSection id="about" title={t("project.about")}>
+      <p class="text-lg leading-relaxed text-pretty text-ink-2">{detail.context[lang]}</p>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-2 sm:gap-8">
+        <div>
+          <dt class="font-semibold">{t("project.problem")}</dt>
+          <dd class="mt-1 leading-relaxed text-pretty text-ink-2">{detail.problem[lang]}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold">{t("project.solution")}</dt>
+          <dd class="mt-1 leading-relaxed text-pretty text-ink-2">{detail.solution[lang]}</dd>
+        </div>
+      </dl>
+    </ProjectSection>
+
+    {
+      (detail.role || dev) && (
+        <ProjectSection id="role" title={t("project.role")}>
+          {detail.role ? (
+            <p class="text-lg leading-relaxed text-ink-2">{detail.role[lang]}</p>
+          ) : (
+            <Draft field="role">Apa peran Anda, berapa orang timnya, dan berapa lama pengerjaannya?</Draft>
+          )}
+        </ProjectSection>
+      )
+    }
+
+    <ProjectSection id="process" title={t("project.process")}>
+      <ul class="grid gap-9">
+        {
+          detail.solutions.map((s) => (
+            <li>
+              <h3 class="text-lg leading-snug font-semibold text-pretty">{s.question[lang]}</h3>
+              <p class="mt-2 leading-relaxed text-pretty text-ink-2">{s.answer[lang]}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </ProjectSection>
+
+    <ProjectSection id="flow" title={t("project.flow")}>
+      <ol>
+        {
+          detail.flow.map((step, i) => (
+            <li class="group/step relative flex gap-4 pb-6 last:pb-0">
+              <span aria-hidden="true" class="absolute top-7 bottom-0 left-3.5 w-px bg-line group-last/step:hidden" />
+              <span
+                aria-hidden="true"
+                class="relative grid size-7 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white tabular-nums"
+              >
+                {i + 1}
+              </span>
+              <span class="font-medium">{step[lang]}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </ProjectSection>
+
+    {
+      (detail.decisions?.length || dev) && (
+        <ProjectSection id="decisions" title={t("project.decisions")}>
+          {detail.decisions?.length ? (
+            <ul class="grid gap-9">
+              {detail.decisions.map((d) => (
+                <li>
+                  <h3 class="text-lg font-semibold">{d.choice[lang]}</h3>
+                  <p class="mt-2 leading-relaxed text-ink-2">{d.reason[lang]}</p>
+                  <p class="mt-2 text-sm text-ink-3">
+                    {t("project.alternatives")}: {d.alternatives[lang]}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Draft field="decisions">
+              Keputusan teknis apa yang paling penting (state management, backend, API, penyimpanan)? Apa pilihan lainnya, dan
+              kenapa Anda memilih yang ini?
+            </Draft>
+          )}
+        </ProjectSection>
+      )
+    }
+
+    {
+      (detail.outcome || dev) && (
+        <ProjectSection id="outcome" title={t("project.outcome")}>
+          {detail.outcome ? (
+            <p class="text-lg leading-relaxed text-ink-2">{detail.outcome[lang]}</p>
+          ) : (
+            <Draft field="outcome">Apa hasilnya? Dirilis, dipakai berapa orang, dapat penghargaan, atau berhenti di prototipe?</Draft>
+          )}
+        </ProjectSection>
+      )
+    }
+
+    {
+      (detail.lessons || dev) && (
+        <ProjectSection id="lessons" title={t("project.lessons")}>
+          {detail.lessons ? (
+            <p class="text-lg leading-relaxed text-ink-2">{detail.lessons[lang]}</p>
+          ) : (
+            <Draft field="lessons">Apa yang paling sulit, dan apa yang akan Anda lakukan berbeda sekarang?</Draft>
+          )}
+        </ProjectSection>
+      )
+    }
+
+    <nav aria-label={t("project.next")} class="border-t border-line py-14">
+      <a href={projectPath(lang, next.slug)} class="group block">
+        <span class="text-sm text-ink-3">{t("project.next")}</span>
+        <span class="mt-1 block text-2xl font-semibold tracking-[-0.02em] underline-offset-4 group-hover:underline sm:text-3xl">
+          {next.title} →
+        </span>
+        <span class="mt-2 block max-w-xl text-ink-3">{next.kind[lang]}</span>
+      </a>
+    </nav>
+  </main>
+  <Footer lang={lang} />
+</Base>

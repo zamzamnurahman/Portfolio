@@ -1,0 +1,21 @@
+---
+/** Reminder for unfinished project content. Renders only in `npm run dev`. */
+interface Props {
+  field: string;
+}
+
+const { field } = Astro.props;
+---
+
+{
+  import.meta.env.DEV && (
+    <div class="rounded-xl border border-dashed border-amber-500 bg-amber-50 p-4 text-sm leading-relaxed text-amber-900">
+      <p>
+        <slot />
+      </p>
+      <p class="mt-1">
+        Isi <code>detail.{field}</code> di <code>src/data/projects.ts</code>. Bagian ini tidak tampil di situs live.
+      </p>
+    </div>
+  )
+}
