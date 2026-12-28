@@ -1,0 +1,61 @@
+---
+import { profile, socials } from "../data/profile";
+import { useTranslations, type Lang } from "../i18n/ui";
+import SocialIcon from "./SocialIcon.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+// Word joiner after hyphens keeps words like "sehari-hari" on one line.
+const tagline = profile.tagline[lang].replaceAll("-", "-\u2060");
+---
+
+<section class="container-page pt-28 pb-12 sm:pt-36 sm:pb-20">
+  <div class="animate-rise-in">
+    <p class="text-lg font-semibold tracking-[-0.01em]">{profile.name}</p>
+    <p class="text-ink-3">{profile.role[lang]}</p>
+
+    <h1 class="mt-6 max-w-4xl text-[clamp(2.3rem,6.4vw,4.4rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
+      {tagline}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-ink-3 sm:text-xl">{profile.intro[lang]}</p>
+
+    <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-6">
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="#projects"
+          class="inline-flex rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-ink-2"
+        >
+          {t("hero.cta.primary")}
+        </a>
+        <a
+          href="#contact"
+          class="inline-flex rounded-full border border-line bg-surface px-6 py-3.5 font-semibold transition-colors hover:border-ink-4"
+        >
+          {t("hero.cta.secondary")}
+        </a>
+      </div>
+      <ul class="flex gap-1" aria-label={t("hero.connect")}>
+        {
+          socials.map((s) => (
+            <li>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${s.label}: ${s.handle}`}
+                title={s.label}
+                class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors hover:bg-line-2 hover:text-ink"
+              >
+                <SocialIcon icon={s.icon} class="size-5" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

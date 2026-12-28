@@ -1,0 +1,37 @@
+---
+import { profile } from "../data/profile";
+import { useTranslations, type Lang } from "../i18n/ui";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="about" aria-labelledby="about-title" class="py-20 sm:py-28">
+  <div class="container-page grid gap-10 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center md:gap-14 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div>
+      <SectionHeading id="about-title" title={t("about.title")} />
+      <div class="reveal max-w-2xl space-y-5 text-lg leading-relaxed text-ink-3">
+        <p class="text-xl font-medium text-ink">{profile.aboutLead[lang]}</p>
+        {profile.about.map((p) => <p>{p[lang]}</p>)}
+      </div>
+    </div>
+
+    <!-- The head rises above the panel; the shoulders are clipped by its rounded corners. -->
+    <div class="reveal relative w-full max-w-72 overflow-hidden rounded-b-3xl md:max-w-none">
+      <div aria-hidden="true" class="absolute inset-x-0 top-[17%] bottom-0 rounded-3xl bg-[oklch(84%_0.075_250)]"></div>
+      <img
+        src={profile.portrait}
+        alt={profile.name}
+        width="890"
+        height="960"
+        loading="lazy"
+        class="relative block h-auto w-full"
+      />
+    </div>
+  </div>
+</section>

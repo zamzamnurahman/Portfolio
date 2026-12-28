@@ -1,0 +1,125 @@
+---
+import { useTranslations, type Lang } from "../i18n/ui";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Google Apps Script endpoint that writes submissions to a Google Sheet (unchanged from the old site).
+const scriptURL =
+  "https://script.google.com/macros/s/AKfycbxqLcLaoePQb8ZvOcqSbYw58grtbCotBcgFS8TTmty14eBqVCbsyGZBd_f1DjzhCEQDbA/exec";
+
+const field =
+  "w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] outline-none focus:border-accent focus:shadow-[0_0_0_4px_var(--color-accent-soft)]";
+---
+
+<section id="contact" aria-labelledby="contact-title" class="py-20 sm:py-28">
+  <div class="container-page">
+    <div
+      class="reveal grid gap-10 overflow-hidden rounded-[2rem] border border-line bg-surface p-7 shadow-soft sm:p-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]"
+    >
+      <SectionHeading
+        id="contact-title"
+        class="mb-0"
+        title={t("contact.title")}
+        subtitle={t("contact.subtitle")}
+      />
+
+      <form
+        name="portfolio-contact-form"
+        data-contact-form
+        data-endpoint={scriptURL}
+        class="relative grid gap-4"
+      >
+        {/* Spam trap: hidden from people, filled in by simple bots. The Apps Script drops those messages. */}
+        <div class="sr-only" aria-hidden="true">
+          <label>
+            {t("contact.trap")}
+            <input type="text" name="konfirmasi_lain" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
+          </label>
+        </div>
+        <label class="grid gap-1.5">
+          <span class="text-sm font-medium text-ink-2">{t("contact.name")}</span>
+          <input type="text" name="nama" required maxlength="100" autocomplete="name" class={field} />
+        </label>
+        <label class="grid gap-1.5">
+          <span class="text-sm font-medium text-ink-2">{t("contact.email")}</span>
+          <input type="email" name="email" required maxlength="200" autocomplete="email" class={field} />
+        </label>
+        <label class="grid gap-1.5">
+          <span class="text-sm font-medium text-ink-2">{t("contact.message")}</span>
+          <textarea name="pesan" rows="4" required maxlength="5000" class={`${field} resize-y`}></textarea>
+        </label>
+
+        <button
+          type="submit"
+          class="mt-2 inline-flex items-center justify-center gap-2 justify-self-start rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition-[transform,opacity] hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-60 sm:text-base"
+        >
+          <svg
+            data-spinner
+            class="hidden size-4 animate-spin"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-opacity="0.25" stroke-width="4"></circle>
+            <path d="M22 12a10 10 0 0 0-10-10" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path>
+          </svg>
+          <span data-label data-idle={t("contact.send")} data-busy={t("contact.sending")}>{t("contact.send")}</span>
+        </button>
+
+        <p data-status role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></p>
+        <template data-msg-success>{t("contact.success")}</template>
+        <template data-msg-error>{t("contact.error")}</template>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const spinner = form.querySelector<SVGElement>("[data-spinner]")!;
+    const label = form.querySelector<HTMLElement>("[data-label]")!;
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const msg = (name: string) =>
+      form.querySelector<HTMLTemplateElement>(`[data-msg-${name}]`)?.content.textContent?.trim() ?? "";
+
+    const setBusy = (busy: boolean) => {
+      button.disabled = busy;
+      spinner.classList.toggle("hidden", !busy);
+      label.textContent = (busy ? label.dataset.busy : label.dataset.idle) ?? "";
+    };
+
+    const showStatus = (kind: "success" | "error") => {
+      status.textContent = msg(kind);
+      status.className =
+        "rounded-xl px-4 py-3 text-sm font-medium " +
+        (kind === "success" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800");
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setBusy(true);
+      status.classList.add("hidden");
+      try {
+        const res = await fetch(form.dataset.endpoint!, { method: "POST", body: new FormData(form) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Apps Script answers 200 even when saving fails, so the body decides.
+        const data = await res.json();
+        if (data.result !== "success") throw new Error(data.error || "Message was not saved");
+        form.reset();
+        showStatus("success");
+      } catch (error) {
+        console.error("Contact form error:", error);
+        showStatus("error");
+      } finally {
+        setBusy(false);
+      }
+    });
+  });
+</script>
