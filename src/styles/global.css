@@ -31,7 +31,6 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-rise-in: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
   --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 
   @keyframes rise-in {
@@ -44,15 +43,6 @@
       opacity: 1;
       transform: none;
       filter: none;
-    }
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
     }
   }
 
@@ -344,8 +334,7 @@
 
   .chip:hover {
     transform: translateY(-5px);
-    /* Small enough to fit inside the row, which clips its overflow. */
-    box-shadow: 0 6px 8px -2px oklch(19% 0.02 255 / 0.14);
+    box-shadow: var(--shadow-soft);
   }
 
   .chip:hover img {
@@ -383,6 +372,97 @@
   }
 }
 
+/* Footer: the phone made of type. Its texts inherit the weight from .weight-in. */
+.type-phone {
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+.type-phone-frame {
+  font-size: 16px;
+  fill: var(--color-ink);
+}
+
+.type-phone-digits {
+  font-size: 216px;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.type-phone-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer-link {
+  display: inline-grid;
+  font-weight: 500;
+  transition:
+    font-weight 0.45s var(--ease-out-expo),
+    color 0.25s;
+
+  > span {
+    grid-area: 1 / 1;
+  }
+
+  &:focus-visible {
+    font-weight: 800;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      color: var(--color-accent-ink);
+      font-weight: 800;
+    }
+  }
+}
+
+/*
+ * Stack: scripts/pile.ts moves the chips. The height is reserved before the
+ * script starts so the page does not jump; .is-static brings back the plain list.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .js .pit:not(.is-static) {
+    position: relative;
+    display: block;
+    height: 36rem;
+    border-bottom: 1px solid var(--color-line);
+    /* Chips fade in as they enter from above. */
+    mask-image: linear-gradient(transparent, black 3rem);
+
+    @media (width >= 40rem) {
+      height: 27rem;
+    }
+  }
+
+  .js .pit:not(.is-static) .chip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    /* Sideways drags move a chip, vertical swipes still scroll the page. */
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+    /* No transform transition: it would lag behind the physics. */
+    transition:
+      border-color 0.25s,
+      box-shadow 0.5s var(--ease-out-expo);
+  }
+
+  .js .pit.is-live .chip {
+    visibility: visible;
+  }
+
+  .js .pit .chip.is-grabbed {
+    z-index: 1;
+    cursor: grabbing;
+    border-color: var(--color-ink);
+    box-shadow: var(--shadow-lift);
+  }
+}
+
 /* The section rules that scrolling draws in. */
 .draw-line {
   position: relative;
@@ -412,13 +492,13 @@
     .hero-rest,
     .shot,
     .shot-img,
-    .marquee,
     .draw-line::before,
     .slide-in,
     .step,
     .step-line,
     .portrait-img,
     .contact-card,
+    .type-phone,
     .scroll-footer {
       animation-timing-function: linear;
       animation-fill-mode: both;
@@ -457,18 +537,6 @@
       animation-range: cover 0% cover 100%;
     }
 
-    /* Stack: scrolling pushes the two rows in opposite directions. */
-    .marquee {
-      --x: 7%;
-      margin-inline: -8%;
-      animation-name: push;
-      animation-range: cover 0% cover 100%;
-    }
-
-    .marquee-reverse {
-      --x: -7%;
-    }
-
     /* Experience and project details: rules draw, entries slide in. */
     .draw-line::before {
       animation-name: draw-x;
@@ -504,6 +572,12 @@
       animation-range: entry 0% cover 40%;
     }
 
+    /* Footer: the phone is picked up and straightens. */
+    .type-phone {
+      animation-name: pick-up;
+      animation-range: entry 0% entry 95%;
+    }
+
     .scroll-footer {
       animation-name: footer-in;
       animation-range: entry 0% entry 100%;
@@ -525,11 +599,6 @@
   to { translate: 0 -1.25rem; }
 }
 
-@keyframes push {
-  from { translate: var(--x) 0; }
-  to { translate: calc(var(--x) * -1) 0; }
-}
-
 @keyframes draw-x {
   from { scale: 0 1; }
   to { scale: 1 1; }
@@ -548,6 +617,11 @@
 @keyframes rise {
   from { translate: 0 16%; }
   to { translate: 0 0; }
+}
+
+@keyframes pick-up {
+  from { translate: 0 18%; rotate: -14deg; }
+  to { translate: 0 0; rotate: 0deg; }
 }
 
 @keyframes footer-in {
@@ -631,10 +705,6 @@
   }
 }
 
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -655,9 +725,5 @@
 
   .js .weight-in {
     font-weight: 700;
-  }
-
-  .marquee-track {
-    animation: none !important;
   }
 }

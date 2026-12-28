@@ -1,0 +1,87 @@
+---
+/** A phone drawn with type: words run around as its frame, a big clock fills the screen. */
+import type { Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+
+const words = ["Android", "Kotlin", "iOS", "Swift", "Flutter", "Dart"];
+const text = Array(5).fill(words.join(" • ")).join(" • ") + " •\u00a0";
+
+// The line the frame text stands on, inside a 320x640 drawing.
+const [x, y, w, h, r] = [17, 17, 286, 606, 50];
+const lap = 2 * (w - 2 * r) + 2 * (h - 2 * r) + 2 * Math.PI * r;
+const round =
+  `h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}` +
+  `h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}`;
+// Two laps, so text one lap long can slide a full lap without running off the end.
+const track = `M${x + r} ${y}${round}${round}`;
+---
+
+<div class:list={["type-phone weight-in", className]} data-type-phone data-lang={lang} data-lap={lap} aria-hidden="true">
+  <svg viewBox="0 0 320 640" class="block w-full overflow-visible">
+    <path id="phone-track" d={track} fill="none"></path>
+    <text class="type-phone-frame" textLength={lap} xml:space="preserve"><textPath href="#phone-track" data-frame>{text}</textPath></text>
+
+    <rect x="25" y="25" width="270" height="590" rx="42" fill="var(--color-ink)"></rect>
+    <rect x="122" y="40" width="76" height="21" rx="10.5" fill="black"></rect>
+    <g fill="white" text-anchor="middle">
+      <text x="160" y="118" class="type-phone-label" data-date>Bandung</text>
+      <text x="155" y="318" class="type-phone-digits" data-hour>09</text>
+      <text x="155" y="506" class="type-phone-digits" fill="oklch(78% 0.11 250)" data-minute>41</text>
+      <text x="160" y="562" class="type-phone-label">Bandung, WIB</text>
+    </g>
+    <rect x="115" y="597" width="90" height="4" rx="2" fill="white"></rect>
+  </svg>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-type-phone]").forEach((phone) => {
+    const part = (name: string) => phone.querySelector<SVGElement>(`[data-${name}]`)!;
+    const set = (el: SVGElement, value: string) => {
+      if (el.textContent !== value) el.textContent = value;
+    };
+
+    const timeZone = "Asia/Jakarta";
+    const clock = new Intl.DateTimeFormat("en-GB", { timeZone, hour: "2-digit", minute: "2-digit" });
+    const day = new Intl.DateTimeFormat(phone.dataset.lang, { timeZone, weekday: "long", day: "numeric", month: "long" });
+    const tell = () => {
+      const now = new Date();
+      const [hour, minute] = clock.format(now).split(":");
+      set(part("hour"), hour);
+      set(part("minute"), minute);
+      set(part("date"), day.format(now));
+    };
+    tell();
+    setInterval(tell, 1000);
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+
+    // The frame drifts slowly, and scrolling pushes it along.
+    const frame = part("frame");
+    const lap = Number(phone.dataset.lap);
+    let id = 0;
+    let offset = 0;
+    let last = 0;
+    let lastScroll = 0;
+    const run = (now: number) => {
+      const move = Math.min(now - last, 50) * 0.022 + (scrollY - lastScroll) * 0.35;
+      offset = (((offset + move) % lap) + lap) % lap;
+      last = now;
+      lastScroll = scrollY;
+      frame.setAttribute("startOffset", offset.toFixed(2));
+      id = requestAnimationFrame(run);
+    };
+    new IntersectionObserver((entries) => {
+      cancelAnimationFrame(id);
+      if (!entries.at(-1)!.isIntersecting) return;
+      last = performance.now();
+      lastScroll = scrollY;
+      id = requestAnimationFrame(run);
+    }).observe(phone);
+  });
+</script>
