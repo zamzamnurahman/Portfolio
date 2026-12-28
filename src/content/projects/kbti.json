@@ -1,0 +1,83 @@
+{
+  "title": "KBTI Mobile",
+  "archived": false,
+  "order": 5,
+  "kind": {
+    "en": "Community dictionary of tech terms",
+    "id": "Kamus istilah teknologi dari komunitas"
+  },
+  "description": {
+    "en": "Kamus Besar Teknologi dan Informasi: a mobile dictionary of technology and information terms.",
+    "id": "Kamus Besar Teknologi dan Informasi berbasis aplikasi mobile."
+  },
+  "image": "/img/portfolio/kbti.svg",
+  "tint": "oklch(92% 0.06 92)",
+  "tags": [
+    "Flutter",
+    "Dart"
+  ],
+  "detail": {
+    "problem": {
+      "en": "Tech terms are everywhere, but clear Indonesian definitions are scattered.",
+      "id": "Istilah teknologi ada di mana-mana, tetapi definisi bahasa Indonesia yang jelas tersebar."
+    },
+    "solution": {
+      "en": "One searchable dictionary where definitions have an author, a category and votes.",
+      "id": "Satu kamus yang bisa dicari, dengan penulis, kategori, dan vote di setiap definisi."
+    },
+    "context": {
+      "en": "KBTI stands for Kamus Besar Teknologi dan Informasi, a dictionary of technology and information terms. Collecting definitions is only half the work. Readers also need to find the right one quickly and judge whether to trust it.",
+      "id": "KBTI adalah singkatan dari Kamus Besar Teknologi dan Informasi. Mengumpulkan definisi baru separuh pekerjaan. Pembaca juga perlu cepat menemukan yang tepat dan menilai apakah definisi itu bisa dipercaya."
+    },
+    "solutions": [
+      {
+        "question": {
+          "en": "How do readers reach the right term?",
+          "id": "Bagaimana pembaca menemukan istilah yang tepat?"
+        },
+        "answer": {
+          "en": "Term search and a category filter sit together at the top. Below them, recently added definitions give a starting point for browsing.",
+          "id": "Pencarian istilah dan filter kategori berada berdekatan di bagian atas. Di bawahnya, definisi yang baru ditambahkan menjadi titik awal untuk melihat-lihat."
+        }
+      },
+      {
+        "question": {
+          "en": "How can a reader judge a definition?",
+          "id": "Bagaimana pembaca menilai sebuah definisi?"
+        },
+        "answer": {
+          "en": "Every entry shows who wrote it, when it was added and how many votes it has.",
+          "id": "Setiap entri menampilkan penulisnya, tanggal ditambahkan, dan jumlah vote."
+        }
+      },
+      {
+        "question": {
+          "en": "What happens after the definition is found?",
+          "id": "Apa yang terjadi setelah definisi ditemukan?"
+        },
+        "answer": {
+          "en": "A copy button on each card lets readers take the text into their own notes or work.",
+          "id": "Tombol salin di setiap kartu memudahkan pembaca memakai teksnya di catatan atau tugas mereka."
+        }
+      }
+    ],
+    "flow": [
+      {
+        "en": "Sign in",
+        "id": "Masuk"
+      },
+      {
+        "en": "Pick a category or search",
+        "id": "Pilih kategori atau cari"
+      },
+      {
+        "en": "Read the definition",
+        "id": "Baca definisi"
+      },
+      {
+        "en": "Copy",
+        "id": "Salin"
+      }
+    ]
+  }
+}

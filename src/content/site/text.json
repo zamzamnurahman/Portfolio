@@ -1,0 +1,228 @@
+{
+  "meta": {
+    "title": {
+      "en": "Zamzam Nurahman | Mobile Software Engineer",
+      "id": "Zamzam Nurahman | Mobile Software Engineer"
+    },
+    "description": {
+      "en": "Portfolio of Zamzam Nurahman, a mobile software engineer building Android, iOS and Flutter apps.",
+      "id": "Portfolio Zamzam Nurahman, mobile software engineer yang membangun aplikasi Android, iOS, dan Flutter."
+    }
+  },
+  "nav": {
+    "projects": {
+      "en": "Projects",
+      "id": "Proyek"
+    },
+    "stack": {
+      "en": "Stack",
+      "id": "Teknologi"
+    },
+    "experience": {
+      "en": "Experience",
+      "id": "Pengalaman"
+    },
+    "about": {
+      "en": "About",
+      "id": "Tentang"
+    },
+    "contact": {
+      "en": "Contact",
+      "id": "Kontak"
+    },
+    "switch": {
+      "en": "Switch language",
+      "id": "Ganti bahasa"
+    },
+    "dark": {
+      "en": "Dark mode",
+      "id": "Mode gelap"
+    }
+  },
+  "hero": {
+    "ctaPrimary": {
+      "en": "See my projects",
+      "id": "Lihat proyek"
+    },
+    "ctaSecondary": {
+      "en": "Get in touch",
+      "id": "Hubungi saya"
+    },
+    "connect": {
+      "en": "Connect",
+      "id": "Terhubung"
+    }
+  },
+  "projects": {
+    "title": {
+      "en": "Projects",
+      "id": "Proyek"
+    },
+    "subtitle": {
+      "en": "Apps I have designed and built, from e-commerce to health and point of sale.",
+      "id": "Aplikasi yang saya rancang dan bangun, dari e-commerce hingga kesehatan dan kasir."
+    },
+    "read": {
+      "en": "View details",
+      "id": "Lihat detail"
+    }
+  },
+  "project": {
+    "back": {
+      "en": "All projects",
+      "id": "Semua proyek"
+    },
+    "about": {
+      "en": "About the project",
+      "id": "Tentang proyek"
+    },
+    "problem": {
+      "en": "Problem",
+      "id": "Masalah"
+    },
+    "solution": {
+      "en": "Solution",
+      "id": "Solusi"
+    },
+    "role": {
+      "en": "My role",
+      "id": "Peran saya"
+    },
+    "process": {
+      "en": "Challenges and solutions",
+      "id": "Tantangan dan solusi"
+    },
+    "flow": {
+      "en": "How it is used",
+      "id": "Alur penggunaan"
+    },
+    "decisions": {
+      "en": "Technical decisions",
+      "id": "Keputusan teknis"
+    },
+    "alternatives": {
+      "en": "Also considered",
+      "id": "Pilihan lain"
+    },
+    "outcome": {
+      "en": "The result",
+      "id": "Hasil"
+    },
+    "lessons": {
+      "en": "What I learned",
+      "id": "Pelajaran"
+    },
+    "visit": {
+      "en": "Open the project",
+      "id": "Buka proyek"
+    },
+    "next": {
+      "en": "Next project",
+      "id": "Proyek berikutnya"
+    },
+    "imageAlt": {
+      "en": "Screens from {title}",
+      "id": "Tampilan layar {title}"
+    }
+  },
+  "stack": {
+    "title": {
+      "en": "Technology stack",
+      "id": "Teknologi"
+    },
+    "subtitle": {
+      "en": "The languages, frameworks and tools I work with.",
+      "id": "Bahasa, framework, dan tools yang saya kuasai."
+    }
+  },
+  "experience": {
+    "title": {
+      "en": "Experience",
+      "id": "Pengalaman"
+    },
+    "subtitle": {
+      "en": "Where I have worked, learned and built things.",
+      "id": "Tempat saya bekerja, belajar, dan membangun sesuatu."
+    },
+    "present": {
+      "en": "Present",
+      "id": "Sekarang"
+    }
+  },
+  "about": {
+    "title": {
+      "en": "A little about me",
+      "id": "Sedikit tentang saya"
+    }
+  },
+  "contact": {
+    "title": {
+      "en": "Let's build something.",
+      "id": "Mari bangun sesuatu."
+    },
+    "subtitle": {
+      "en": "Have a project, an idea or just want to say hello? Send me a message and I will get back to you.",
+      "id": "Punya proyek, ide, atau sekadar ingin menyapa? Kirim pesan dan saya akan segera membalas."
+    },
+    "name": {
+      "en": "Full name",
+      "id": "Nama lengkap"
+    },
+    "email": {
+      "en": "Email",
+      "id": "Email"
+    },
+    "message": {
+      "en": "Message",
+      "id": "Pesan"
+    },
+    "trap": {
+      "en": "Leave this field empty",
+      "id": "Biarkan kolom ini kosong"
+    },
+    "send": {
+      "en": "Send message",
+      "id": "Kirim pesan"
+    },
+    "sending": {
+      "en": "Sending…",
+      "id": "Mengirim…"
+    },
+    "success": {
+      "en": "Thank you! Your message has been sent.",
+      "id": "Hatur nuhun! Pesan Anda sudah terkirim."
+    },
+    "error": {
+      "en": "Something went wrong. Please try again or reach me on social media.",
+      "id": "Terjadi kesalahan. Silakan coba lagi atau hubungi saya lewat media sosial."
+    }
+  },
+  "footer": {
+    "built": {
+      "en": "Built with",
+      "id": "Dibuat dengan"
+    },
+    "and": {
+      "en": "and",
+      "id": "dan"
+    },
+    "top": {
+      "en": "Back to top",
+      "id": "Kembali ke atas"
+    }
+  },
+  "notFound": {
+    "title": {
+      "en": "Page not found",
+      "id": "Halaman tidak ditemukan"
+    },
+    "body": {
+      "en": "The page you are looking for does not exist.",
+      "id": "Halaman yang Anda cari tidak ada."
+    },
+    "home": {
+      "en": "Back to home",
+      "id": "Kembali ke beranda"
+    }
+  }
+}

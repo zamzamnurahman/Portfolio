@@ -1,22 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
-import { ui } from "../i18n/ui";
+import { profile } from "../data/profile";
+import { useTranslations } from "../i18n/ui";
 ---
 
-<Base lang="en" title="404 | Zamzam Nurahman" alternates={false}>
+<Base lang="en" title={`404 | ${profile.name}`} alternates={false}>
   <main class="container-page grid min-h-screen place-items-center py-24 text-center">
     <div class="grid gap-10 sm:grid-cols-2 sm:gap-16">
       {
         (["en", "id"] as const).map((l) => (
           <div lang={l}>
             <p class="display text-8xl text-accent">404</p>
-            <h1 class="mt-4 display text-2xl">{ui[l]["404.title"]}</h1>
-            <p class="mt-2 text-ink-3">{ui[l]["404.body"]}</p>
+            <h1 class="mt-4 display text-2xl">{useTranslations(l)("notFound.title")}</h1>
+            <p class="mt-2 text-ink-3">{useTranslations(l)("notFound.body")}</p>
             <a
               href={l === "en" ? "/" : "/id/"}
               class="btn btn-solid mt-6 inline-flex rounded-full px-5 py-3 text-sm font-semibold"
             >
-              {ui[l]["404.home"]}
+              {useTranslations(l)("notFound.home")}
             </a>
           </div>
         ))

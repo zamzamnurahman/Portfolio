@@ -1,4 +1,5 @@
 ---
+import { settings } from "../data/settings";
 import { useTranslations, type Lang } from "../i18n/ui";
 import Title from "./Title.astro";
 
@@ -13,10 +14,6 @@ const t = useTranslations(lang);
 const title = t("contact.title");
 const cut = title.lastIndexOf(" ");
 const titleLines = [title.slice(0, cut), title.slice(cut + 1)];
-
-// Google Apps Script endpoint that writes submissions to a Google Sheet (unchanged from the old site).
-const scriptURL =
-  "https://script.google.com/macros/s/AKfycbxqLcLaoePQb8ZvOcqSbYw58grtbCotBcgFS8TTmty14eBqVCbsyGZBd_f1DjzhCEQDbA/exec";
 
 const field =
   "w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-ink-4 transition-[border-color,box-shadow] duration-300 hover:border-ink-4 hover:shadow-[0_0_0_4px_var(--color-line-2)] outline-none focus:border-accent focus:shadow-[0_0_0_4px_var(--color-accent-soft)]";
@@ -35,7 +32,7 @@ const field =
       <form
         name="portfolio-contact-form"
         data-contact-form
-        data-endpoint={scriptURL}
+        data-endpoint={settings.contactEndpoint}
         class="relative grid gap-4"
       >
         {/* Spam trap: hidden from people, filled in by simple bots. The Apps Script drops those messages. */}

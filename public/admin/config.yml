@@ -1,0 +1,319 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.26.0/schema/sveltia-cms.json
+# Fields of the CMS at /admin/. When a field changes here, change its schema in
+# src/content.config.ts too.
+
+backend:
+  name: github
+  repo: zamzamnurahman/Portfolio
+  branch: main
+  auth_methods: [token]
+
+app_title: CMS Portfolio
+site_url: https://zamzamnurahman-portfolio.web.app
+logo:
+  src: /favicon.svg
+
+media_folder: /public/img
+public_folder: /img
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
+output:
+  omit_empty_optional_fields: true
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+fieldsets:
+  short:
+    - { name: en, label: English, widget: string }
+    - { name: id, label: Indonesia, widget: string }
+  long:
+    - { name: en, label: English, widget: text }
+    - { name: id, label: Indonesia, widget: text }
+
+collections:
+  - name: projects
+    label: Proyek
+    label_singular: Proyek
+    icon: apps
+    folder: src/content/projects
+    format: json
+    identifier_field: title
+    reorder: true
+    slug:
+      template: '{{title}}'
+      editable: true
+      hint: Bagian akhir URL proyek. Kalau diubah, link lama ke proyek ini rusak.
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Hanya huruf kecil, angka, dan tanda hubung']
+    summary: "{{title}}{{archived | ternary(' (diarsipkan)', '')}}"
+    view_filters:
+      filters:
+        - { name: active, label: Tampil di web, field: archived, pattern: false }
+        - { name: archived, label: Diarsipkan, field: archived, pattern: true }
+    preview_path: projects/{{slug}}/
+    media_folder: /public/img/portfolio
+    public_folder: /img/portfolio
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: archived, label: Arsipkan proyek, widget: boolean, required: false, default: false, hint: Proyek yang diarsipkan tetap tersimpan di CMS tetapi tidak tampil di web. }
+      - { name: kind, label: Jenis proyek, widget: object, hint: 'Contoh: Aplikasi kasir untuk tablet', fields: [{ include: short }] }
+      - { name: description, label: Deskripsi singkat, widget: object, fields: [{ include: long }] }
+      - { name: image, label: Gambar, widget: image }
+      - { name: tint, label: Warna latar gambar, widget: string, hint: 'Warna CSS, misalnya #dbeafe atau oklch(91% 0.045 28)' }
+      - { name: tags, label: Tag, label_singular: Tag, widget: list, field: { name: tag, label: Tag, widget: string } }
+      - { name: link, label: Link proyek, widget: string, type: url, required: false, hint: 'Opsional: repo, halaman store, atau demo' }
+      - name: detail
+        label: Halaman detail
+        widget: object
+        fields:
+          - { name: problem, label: Masalah (satu kalimat), widget: object, fields: [{ include: long }] }
+          - { name: solution, label: Solusi (satu kalimat), widget: object, fields: [{ include: long }] }
+          - { name: context, label: Latar belakang, widget: object, fields: [{ include: long }] }
+          - name: solutions
+            label: Tantangan dan solusi
+            label_singular: Tantangan
+            widget: list
+            collapsed: true
+            summary: '{{question.id}}'
+            fields:
+              - { name: question, label: Pertanyaan, widget: object, fields: [{ include: short }] }
+              - { name: answer, label: Jawaban, widget: object, fields: [{ include: long }] }
+          - name: flow
+            label: Alur penggunaan
+            label_singular: Langkah
+            widget: list
+            collapsed: true
+            summary: '{{id}}'
+            fields: [{ include: short }]
+          - { name: role, label: Peran saya, widget: object, required: false, hint: Opsional. Tidak tampil kalau tidak diisi., fields: [{ include: long }] }
+          - name: decisions
+            label: Keputusan teknis
+            label_singular: Keputusan
+            widget: list
+            required: false
+            collapsed: true
+            summary: '{{choice.id}}'
+            hint: Opsional. Tidak tampil kalau kosong.
+            fields:
+              - { name: choice, label: Pilihan, widget: object, fields: [{ include: short }] }
+              - { name: reason, label: Alasan, widget: object, fields: [{ include: long }] }
+              - { name: alternatives, label: Pilihan lain, widget: object, fields: [{ include: short }] }
+          - { name: outcome, label: Hasil, widget: object, required: false, hint: Opsional. Tidak tampil kalau tidak diisi., fields: [{ include: long }] }
+          - { name: lessons, label: Pelajaran, widget: object, required: false, hint: Opsional. Tidak tampil kalau tidak diisi., fields: [{ include: long }] }
+
+singletons:
+  - name: profile
+    label: Profil
+    icon: person
+    file: src/content/site/profile.json
+    fields:
+      - { name: name, label: Nama, widget: string }
+      - { name: portrait, label: Foto, widget: image, hint: 'Latar transparan, rasio 890x960' }
+      - { name: role, label: Role, widget: object, fields: [{ include: short }] }
+      - name: tagline
+        label: Judul besar
+        widget: object
+        hint: Satu item per baris. Baris pendek terlihat paling bagus.
+        fields:
+          - { name: en, label: English, label_singular: Baris, widget: list, min: 1, field: { name: line, label: Baris, widget: string } }
+          - { name: id, label: Indonesia, label_singular: Baris, widget: list, min: 1, field: { name: line, label: Baris, widget: string } }
+      - { name: taglineAccent, label: Kata berwarna biru, widget: object, hint: Satu kata dari judul besar. Tulis persis sama termasuk tanda bacanya., fields: [{ include: short }] }
+      - { name: intro, label: Intro, widget: object, fields: [{ include: long }] }
+      - { name: aboutLead, label: Kalimat pembuka Tentang, widget: object, fields: [{ include: long }] }
+      - { name: about, label: Paragraf Tentang, label_singular: Paragraf, widget: list, collapsed: true, summary: '{{id}}', fields: [{ include: long }] }
+      - name: phone
+        label: Ponsel di footer
+        widget: object
+        fields:
+          - { name: words, label: Kata di bingkai, label_singular: Kata, widget: list, min: 1, field: { name: word, label: Kata, widget: string } }
+          - { name: place, label: Lokasi di bawah jam, widget: string, hint: Jamnya selalu memakai waktu Jakarta (WIB). }
+      - name: socials
+        label: Media sosial
+        label_singular: Akun
+        widget: list
+        collapsed: true
+        summary: '{{label}} ({{handle}})'
+        fields:
+          - { name: label, label: Nama, widget: string }
+          - { name: handle, label: Username, widget: string }
+          - { name: href, label: URL, widget: string, type: url }
+          - name: icon
+            label: Ikon
+            widget: select
+            options:
+              - { label: LinkedIn, value: linkedin }
+              - { label: GitHub, value: github }
+              - { label: Instagram, value: instagram }
+              - { label: Google Developer, value: gdev }
+              - { label: X, value: x }
+              - { label: Facebook, value: facebook }
+
+  - name: experience
+    label: Pengalaman
+    icon: work
+    file: src/content/site/experience.json
+    media_folder: /public/img/logo
+    public_folder: /img/logo
+    fields:
+      - name: groups
+        label: Grup
+        label_singular: Grup
+        widget: list
+        summary: '{{title.id}}'
+        fields:
+          - { name: title, label: Nama grup, widget: object, fields: [{ include: short }] }
+          - name: items
+            label: Isi (terbaru di atas)
+            label_singular: Pengalaman
+            widget: list
+            collapsed: true
+            summary: '{{company}} ({{start}})'
+            fields:
+              - { name: company, label: Perusahaan atau institusi, widget: string }
+              - { name: logo, label: Logo persegi, widget: image }
+              - { name: role, label: Posisi, widget: object, fields: [{ include: short }] }
+              - { name: location, label: Lokasi, widget: object, required: false, hint: Opsional. Tidak tampil kalau tidak diisi., fields: [{ include: short }] }
+              - { name: start, label: Mulai, widget: string, hint: 'YYYY-MM, misalnya 2024-06', pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Tulis YYYY-MM, misalnya 2024-06'] }
+              - { name: end, label: Selesai, widget: string, required: false, hint: Kosongkan kalau masih berjalan, pattern: ['^\d{4}-(0[1-9]|1[0-2])$', 'Tulis YYYY-MM, misalnya 2024-06'] }
+              - { name: points, label: Poin, label_singular: Poin, widget: list, collapsed: true, summary: '{{id}}', fields: [{ include: long }] }
+
+  - name: stack
+    label: Teknologi
+    icon: code
+    file: src/content/site/stack.json
+    media_folder: /public/img/stack
+    public_folder: /img/stack
+    fields:
+      - name: items
+        label: Teknologi
+        label_singular: Teknologi
+        widget: list
+        collapsed: true
+        summary: '{{name}}'
+        fields:
+          - { name: name, label: Nama, widget: string }
+          - { name: icon, label: Ikon, widget: image, hint: 'Upload, atau URL dari devicon.dev' }
+          - { name: mono, label: Ikon hitam (dibalik di mode gelap), widget: boolean, required: false, default: false }
+
+  - name: text
+    label: Teks situs
+    icon: translate
+    file: src/content/site/text.json
+    fields:
+      - name: meta
+        label: SEO (judul tab dan hasil Google)
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: description, label: 'Deskripsi', widget: object, fields: [{ include: long }] }
+      - name: nav
+        label: Menu
+        widget: object
+        collapsed: true
+        fields:
+          - { name: projects, label: 'Proyek', widget: object, fields: [{ include: short }] }
+          - { name: stack, label: 'Teknologi', widget: object, fields: [{ include: short }] }
+          - { name: experience, label: 'Pengalaman', widget: object, fields: [{ include: short }] }
+          - { name: about, label: 'Tentang', widget: object, fields: [{ include: short }] }
+          - { name: contact, label: 'Kontak', widget: object, fields: [{ include: short }] }
+          - { name: switch, label: 'Tombol ganti bahasa (pembaca layar)', widget: object, fields: [{ include: short }] }
+          - { name: dark, label: 'Tombol mode gelap (pembaca layar)', widget: object, fields: [{ include: short }] }
+      - name: hero
+        label: Bagian pembuka
+        widget: object
+        collapsed: true
+        fields:
+          - { name: ctaPrimary, label: 'Tombol utama', widget: object, fields: [{ include: short }] }
+          - { name: ctaSecondary, label: 'Tombol kedua', widget: object, fields: [{ include: short }] }
+          - { name: connect, label: 'Label media sosial (pembaca layar)', widget: object, fields: [{ include: short }] }
+      - name: projects
+        label: Bagian proyek
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: subtitle, label: 'Subjudul', widget: object, fields: [{ include: long }] }
+          - { name: read, label: 'Link ke detail', widget: object, fields: [{ include: short }] }
+      - name: project
+        label: Halaman detail proyek
+        widget: object
+        collapsed: true
+        fields:
+          - { name: back, label: 'Link kembali', widget: object, fields: [{ include: short }] }
+          - { name: about, label: 'Judul: tentang proyek', widget: object, fields: [{ include: short }] }
+          - { name: problem, label: 'Judul: masalah', widget: object, fields: [{ include: short }] }
+          - { name: solution, label: 'Judul: solusi', widget: object, fields: [{ include: short }] }
+          - { name: role, label: 'Judul: peran', widget: object, fields: [{ include: short }] }
+          - { name: process, label: 'Judul: tantangan dan solusi', widget: object, fields: [{ include: short }] }
+          - { name: flow, label: 'Judul: alur penggunaan', widget: object, fields: [{ include: short }] }
+          - { name: decisions, label: 'Judul: keputusan teknis', widget: object, fields: [{ include: short }] }
+          - { name: alternatives, label: 'Label: pilihan lain', widget: object, fields: [{ include: short }] }
+          - { name: outcome, label: 'Judul: hasil', widget: object, fields: [{ include: short }] }
+          - { name: lessons, label: 'Judul: pelajaran', widget: object, fields: [{ include: short }] }
+          - { name: visit, label: 'Link ke proyek', widget: object, fields: [{ include: short }] }
+          - { name: next, label: 'Label: proyek berikutnya', widget: object, fields: [{ include: short }] }
+          - { name: imageAlt, label: 'Teks alternatif gambar ({title} diganti judul proyek)', widget: object, fields: [{ include: short }] }
+      - name: stack
+        label: Bagian teknologi
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: subtitle, label: 'Subjudul', widget: object, fields: [{ include: long }] }
+      - name: experience
+        label: Bagian pengalaman
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: subtitle, label: 'Subjudul', widget: object, fields: [{ include: long }] }
+          - { name: present, label: 'Kata untuk posisi saat ini', widget: object, fields: [{ include: short }] }
+      - name: about
+        label: Bagian tentang
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+      - name: contact
+        label: Bagian kontak
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: subtitle, label: 'Subjudul', widget: object, fields: [{ include: long }] }
+          - { name: name, label: 'Kolom nama', widget: object, fields: [{ include: short }] }
+          - { name: email, label: 'Kolom email', widget: object, fields: [{ include: short }] }
+          - { name: message, label: 'Kolom pesan', widget: object, fields: [{ include: short }] }
+          - { name: trap, label: 'Kolom jebakan spam (tersembunyi)', widget: object, fields: [{ include: short }] }
+          - { name: send, label: 'Tombol kirim', widget: object, fields: [{ include: short }] }
+          - { name: sending, label: 'Tombol saat mengirim', widget: object, fields: [{ include: short }] }
+          - { name: success, label: 'Pesan berhasil', widget: object, fields: [{ include: long }] }
+          - { name: error, label: 'Pesan gagal', widget: object, fields: [{ include: long }] }
+      - name: footer
+        label: Footer
+        widget: object
+        collapsed: true
+        fields:
+          - { name: built, label: 'Dibuat dengan', widget: object, fields: [{ include: short }] }
+          - { name: and, label: 'Kata sambung "dan"', widget: object, fields: [{ include: short }] }
+          - { name: top, label: 'Link kembali ke atas', widget: object, fields: [{ include: short }] }
+      - name: notFound
+        label: Halaman 404
+        widget: object
+        collapsed: true
+        fields:
+          - { name: title, label: 'Judul', widget: object, fields: [{ include: short }] }
+          - { name: body, label: 'Isi', widget: object, fields: [{ include: long }] }
+          - { name: home, label: 'Tombol ke beranda', widget: object, fields: [{ include: short }] }
+  - name: settings
+    label: Pengaturan
+    icon: settings
+    file: src/content/site/settings.json
+    fields:
+      - { name: ogImage, label: Gambar saat link dibagikan, widget: image, hint: 1200x630 piksel }
+      - { name: contactEndpoint, label: Endpoint form kontak, widget: string, type: url, hint: URL Google Apps Script. Form kontak berhenti berfungsi kalau ini salah. }

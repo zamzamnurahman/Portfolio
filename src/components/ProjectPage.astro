@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
 import { projects, type Project } from "../data/projects";
 import { homePath, projectPath, useTranslations, type Lang } from "../i18n/ui";
 import ProjectSection from "./ProjectSection.astro";
@@ -23,7 +24,7 @@ const dev = import.meta.env.DEV;
 
 <Base
   lang={lang}
-  title={`${project.title} | Zamzam Nurahman`}
+  title={`${project.title} | ${profile.name}`}
   description={project.description[lang]}
   path={path}
 >
@@ -173,15 +174,19 @@ const dev = import.meta.env.DEV;
       )
     }
 
-    <nav aria-label={t("project.next")} class="draw-line py-14">
-      <a href={projectPath(lang, next.slug)} class="group block">
-        <span class="text-sm text-ink-3">{t("project.next")}</span>
-        <span class="display mt-2 block text-3xl font-semibold transition-[font-weight] duration-500 ease-out-expo group-hover:font-extrabold group-focus-visible:font-extrabold sm:text-5xl">
-          <span class="inline-block" data-vt="title" data-vt-slug={next.slug}>{next.title}</span> <span class="nudge" aria-hidden="true">→</span>
-        </span>
-        <span class="mt-2 block max-w-xl text-ink-3">{next.kind[lang]}</span>
-      </a>
-    </nav>
+    {
+      projects.length > 1 && (
+        <nav aria-label={t("project.next")} class="draw-line py-14">
+          <a href={projectPath(lang, next.slug)} class="group block">
+            <span class="text-sm text-ink-3">{t("project.next")}</span>
+            <span class="display mt-2 block text-3xl font-semibold transition-[font-weight] duration-500 ease-out-expo group-hover:font-extrabold group-focus-visible:font-extrabold sm:text-5xl">
+              <span class="inline-block" data-vt="title" data-vt-slug={next.slug}>{next.title}</span> <span class="nudge" aria-hidden="true">→</span>
+            </span>
+            <span class="mt-2 block max-w-xl text-ink-3">{next.kind[lang]}</span>
+          </a>
+        </nav>
+      )
+    }
   </main>
   <Footer lang={lang} />
 </Base>

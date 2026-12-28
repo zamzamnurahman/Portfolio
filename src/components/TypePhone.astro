@@ -1,5 +1,6 @@
 ---
 /** A phone drawn with type: words run around as its frame, a big clock fills the screen. */
+import { profile } from "../data/profile";
 import type { Lang } from "../i18n/ui";
 
 interface Props {
@@ -9,7 +10,7 @@ interface Props {
 
 const { lang, class: className } = Astro.props;
 
-const words = ["Android", "Kotlin", "iOS", "Swift", "Flutter", "Dart"];
+const { words, place } = profile.phone;
 const text = Array(5).fill(words.join(" • ")).join(" • ") + " •\u00a0";
 
 // The line the frame text stands on, inside a 320x640 drawing.
@@ -30,10 +31,10 @@ const track = `M${x + r} ${y}${round}${round}`;
     <rect x="25" y="25" width="270" height="590" rx="42" fill="var(--color-screen)"></rect>
     <rect x="122" y="40" width="76" height="21" rx="10.5" fill="black"></rect>
     <g fill="white" text-anchor="middle">
-      <text x="160" y="118" class="type-phone-label" data-date>Bandung</text>
+      <text x="160" y="118" class="type-phone-label" data-date>{place.split(",")[0]}</text>
       <text x="155" y="318" class="type-phone-digits" data-hour>09</text>
       <text x="155" y="506" class="type-phone-digits" fill="oklch(78% 0.11 250)" data-minute>41</text>
-      <text x="160" y="562" class="type-phone-label">Bandung, WIB</text>
+      <text x="160" y="562" class="type-phone-label">{place}</text>
     </g>
     <rect x="115" y="597" width="90" height="4" rx="2" fill="white"></rect>
   </svg>

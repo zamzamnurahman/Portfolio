@@ -1,0 +1,83 @@
+{
+  "title": "Ask My Health",
+  "archived": false,
+  "order": 1,
+  "kind": {
+    "en": "Health chatbot, HACKFEST 2023",
+    "id": "Chatbot kesehatan, HACKFEST 2023"
+  },
+  "description": {
+    "en": "A health app that started at HACKFEST 2023 by Google Developer Student Clubs (GDSC) Indonesia. Its main feature is online consultation powered by a chatbot.",
+    "id": "Aplikasi kesehatan yang mulai dikembangkan di HACKFEST 2023 oleh Google Developer Student Clubs (GDSC) Indonesia, dengan fitur utama konsultasi online berbasis chatbot."
+  },
+  "image": "/img/portfolio/askmyhealth.svg",
+  "tint": "oklch(48% 0.085 220)",
+  "tags": [
+    "Flutter",
+    "Chatbot"
+  ],
+  "detail": {
+    "problem": {
+      "en": "People have basic health questions, but no simple place to ask them.",
+      "id": "Orang punya pertanyaan dasar soal kesehatan, tetapi tidak ada tempat yang mudah untuk bertanya."
+    },
+    "solution": {
+      "en": "A chat with DoctorBot that answers questions in plain sentences.",
+      "id": "Percakapan dengan DoctorBot yang menjawab pertanyaan dalam kalimat biasa."
+    },
+    "context": {
+      "en": "Ask My Health began at HACKFEST 2023, run by GDSC Indonesia. A question like “What is stroke?” should not require medical vocabulary or a long search. The app had to make asking feel as ordinary as sending a message.",
+      "id": "Ask My Health berawal di HACKFEST 2023 yang diadakan GDSC Indonesia. Pertanyaan seperti “Apa itu stroke?” seharusnya tidak menuntut istilah medis atau pencarian panjang. Aplikasi ini harus membuat bertanya terasa sebiasa mengirim pesan."
+    },
+    "solutions": [
+      {
+        "question": {
+          "en": "How does someone ask without knowing medical terms?",
+          "id": "Bagaimana orang bertanya tanpa tahu istilah medis?"
+        },
+        "answer": {
+          "en": "The main screen is a chat. Users type a question in their own words, and the answer comes back as a message in the same conversation.",
+          "id": "Layar utamanya adalah percakapan. Pengguna mengetik pertanyaan dengan kata-kata sendiri, dan jawabannya kembali sebagai pesan di percakapan yang sama."
+        }
+      },
+      {
+        "question": {
+          "en": "How do you keep a health app from feeling intimidating?",
+          "id": "Bagaimana agar aplikasi kesehatan tidak terasa menakutkan?"
+        },
+        "answer": {
+          "en": "DoctorBot, a small character in a nurse's cap, appears from the splash screen through to the chat, so users always know who they are talking to.",
+          "id": "DoctorBot, karakter kecil bertopi perawat, muncul dari layar pembuka hingga percakapan, sehingga pengguna selalu tahu sedang berbicara dengan siapa."
+        }
+      },
+      {
+        "question": {
+          "en": "How do new users get in quickly?",
+          "id": "Bagaimana pengguna baru bisa cepat masuk?"
+        },
+        "answer": {
+          "en": "The welcome screen explains the app in one short paragraph and offers Google next to regular sign-in and sign-up.",
+          "id": "Layar sambutan menjelaskan aplikasi dalam satu paragraf pendek dan menawarkan Google di samping masuk dan daftar biasa."
+        }
+      }
+    ],
+    "flow": [
+      {
+        "en": "Welcome",
+        "id": "Sambutan"
+      },
+      {
+        "en": "Sign in",
+        "id": "Masuk"
+      },
+      {
+        "en": "Ask DoctorBot",
+        "id": "Tanya DoctorBot"
+      },
+      {
+        "en": "Read the answer",
+        "id": "Baca jawaban"
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "title": "MOSHIER",
+  "archived": false,
+  "order": 2,
+  "kind": {
+    "en": "Point of sale for tablets",
+    "id": "Aplikasi kasir untuk tablet"
+  },
+  "description": {
+    "en": "Mobile Cashier, a point-of-sale (POS) app for managing finances and inventory in one place.",
+    "id": "Mobile Cashier, aplikasi kasir (POS) untuk mengelola keuangan dan stok barang dalam satu tempat."
+  },
+  "image": "/img/portfolio/moshier.svg",
+  "tint": "oklch(91% 0.045 28)",
+  "tags": [
+    "Flutter",
+    "Dart",
+    "POS"
+  ],
+  "detail": {
+    "problem": {
+      "en": "Sales, stock and reports are hard to keep in step when each is tracked separately.",
+      "id": "Penjualan, stok, dan laporan sulit selaras kalau masing-masing dicatat terpisah."
+    },
+    "solution": {
+      "en": "One cashier app where transactions, products and reports share a home screen.",
+      "id": "Satu aplikasi kasir yang menyatukan transaksi, produk, dan laporan di satu layar utama."
+    },
+    "context": {
+      "en": "MOSHIER is short for Mobile Cashier. Its user has two jobs: serving the customer at the counter right now, and understanding how the business is doing later. The first needs speed, the second needs an overview, and both happen on the same tablet.",
+      "id": "MOSHIER adalah singkatan dari Mobile Cashier. Penggunanya punya dua pekerjaan: melayani pembeli di kasir saat ini, dan memahami kondisi usaha setelahnya. Yang pertama butuh kecepatan, yang kedua butuh gambaran menyeluruh, dan keduanya terjadi di tablet yang sama."
+    },
+    "solutions": [
+      {
+        "question": {
+          "en": "What does a cashier need first?",
+          "id": "Apa yang paling dulu dibutuhkan kasir?"
+        },
+        "answer": {
+          "en": "Starting a sale. “New transaction” fills the full width at the top of the home screen, larger than every other action.",
+          "id": "Memulai penjualan. “Transaksi baru” memenuhi lebar layar di bagian atas, lebih besar dari semua aksi lain."
+        }
+      },
+      {
+        "question": {
+          "en": "Where do the other daily tasks go?",
+          "id": "Di mana tugas harian lainnya ditempatkan?"
+        },
+        "answer": {
+          "en": "Returns, reports, products and transaction data sit in one row of four equal tiles, each a single tap away.",
+          "id": "Return, laporan, produk, dan data transaksi berada dalam satu baris berisi empat tombol setara, masing-masing cukup satu ketukan."
+        }
+      },
+      {
+        "question": {
+          "en": "How does the owner see results without opening a report?",
+          "id": "Bagaimana pemilik melihat hasil tanpa membuka laporan?"
+        },
+        "answer": {
+          "en": "A sales calendar shares the home screen with totals for the month and the selected day.",
+          "id": "Kalender penjualan tampil di layar utama bersama total bulan ini dan total pada tanggal yang dipilih."
+        }
+      }
+    ],
+    "flow": [
+      {
+        "en": "Add products",
+        "id": "Tambah produk"
+      },
+      {
+        "en": "New transaction",
+        "id": "Transaksi baru"
+      },
+      {
+        "en": "Transaction data",
+        "id": "Data transaksi"
+      },
+      {
+        "en": "Sales report",
+        "id": "Laporan penjualan"
+      }
+    ]
+  }
+}

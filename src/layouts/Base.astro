@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import displayFont from "../assets/fonts/bricolage-latin.woff2?url";
+import { settings } from "../data/settings";
 import { homePath, languages, useTranslations, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -19,7 +20,7 @@ const pageTitle = title ?? t("meta.title");
 const pageDescription = description ?? t("meta.description");
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL("/img/og.png", site).href;
+const ogImage = new URL(settings.ogImage, site).href;
 ---
 
 <!doctype html>

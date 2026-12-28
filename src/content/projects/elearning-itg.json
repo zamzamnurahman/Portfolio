@@ -1,0 +1,83 @@
+{
+  "title": "E-Learning ITG Mobile",
+  "archived": false,
+  "order": 4,
+  "kind": {
+    "en": "Mobile client for a campus LMS",
+    "id": "Aplikasi mobile untuk LMS kampus"
+  },
+  "description": {
+    "en": "Brings the official ITG e-learning web system (LMS) to a mobile app, integrated with the existing platform.",
+    "id": "Mengintegrasikan sistem web E-Learning resmi ITG (LMS) ke dalam aplikasi mobile."
+  },
+  "image": "/img/portfolio/elearning.svg",
+  "tint": "oklch(89% 0.035 215)",
+  "tags": [
+    "Flutter",
+    "LMS"
+  ],
+  "detail": {
+    "problem": {
+      "en": "The campus LMS lived on the web, while students needed it on their phones.",
+      "id": "LMS kampus hanya ada di web, sedangkan mahasiswa membutuhkannya di ponsel."
+    },
+    "solution": {
+      "en": "A mobile app on top of the existing system that opens with what is due.",
+      "id": "Aplikasi mobile di atas sistem yang sudah ada, dibuka dengan hal yang perlu dikerjakan."
+    },
+    "context": {
+      "en": "ITG already had an official e-learning system. Replacing it was not the goal: the app had to integrate with that system and reshape its classes, materials and assignments for a small screen.",
+      "id": "ITG sudah punya sistem e-learning resmi. Tujuannya bukan menggantinya: aplikasi ini harus terintegrasi dengan sistem tersebut dan menata ulang kelas, materi, serta tugasnya untuk layar kecil."
+    },
+    "solutions": [
+      {
+        "question": {
+          "en": "What does a student check first?",
+          "id": "Apa yang pertama kali dicek mahasiswa?"
+        },
+        "answer": {
+          "en": "Whether anything is waiting. The home screen opens with counts of materials, assignments and evaluations.",
+          "id": "Apakah ada yang menunggu dikerjakan. Layar utama dibuka dengan jumlah materi, tugas, dan evaluasi."
+        }
+      },
+      {
+        "question": {
+          "en": "How do many classes fit on a small screen?",
+          "id": "Bagaimana banyak kelas muat di layar kecil?"
+        },
+        "answer": {
+          "en": "Classes are cards in a row that scrolls sideways, each with its day and time. “See all” opens the full list, and assignments follow the same pattern.",
+          "id": "Kelas ditampilkan sebagai kartu yang digeser ke samping, lengkap dengan hari dan jamnya. “Lihat semua” membuka daftar penuh, dan tugas memakai pola yang sama."
+        }
+      },
+      {
+        "question": {
+          "en": "What if a student already knows what they need?",
+          "id": "Bagaimana kalau mahasiswa sudah tahu yang dicari?"
+        },
+        "answer": {
+          "en": "Search sits at the top of the home screen, before any list.",
+          "id": "Pencarian berada di bagian atas layar utama, sebelum daftar apa pun."
+        }
+      }
+    ],
+    "flow": [
+      {
+        "en": "Home summary",
+        "id": "Ringkasan"
+      },
+      {
+        "en": "Class",
+        "id": "Kelas"
+      },
+      {
+        "en": "Material",
+        "id": "Materi"
+      },
+      {
+        "en": "Assignment",
+        "id": "Tugas"
+      }
+    ]
+  }
+}
