@@ -33,19 +33,26 @@ const field =
         name="portfolio-contact-form"
         data-contact-form
         data-endpoint={scriptURL}
-        class="grid gap-4"
+        class="relative grid gap-4"
       >
+        {/* Spam trap: hidden from people, filled in by simple bots. The Apps Script drops those messages. */}
+        <div class="sr-only" aria-hidden="true">
+          <label>
+            {t("contact.trap")}
+            <input type="text" name="konfirmasi_lain" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" />
+          </label>
+        </div>
         <label class="grid gap-1.5">
           <span class="text-sm font-medium text-ink-2">{t("contact.name")}</span>
-          <input type="text" name="nama" required autocomplete="name" class={field} />
+          <input type="text" name="nama" required maxlength="100" autocomplete="name" class={field} />
         </label>
         <label class="grid gap-1.5">
           <span class="text-sm font-medium text-ink-2">{t("contact.email")}</span>
-          <input type="email" name="email" required autocomplete="email" class={field} />
+          <input type="email" name="email" required maxlength="200" autocomplete="email" class={field} />
         </label>
         <label class="grid gap-1.5">
           <span class="text-sm font-medium text-ink-2">{t("contact.message")}</span>
-          <textarea name="pesan" rows="4" required class={`${field} resize-y`}></textarea>
+          <textarea name="pesan" rows="4" required maxlength="5000" class={`${field} resize-y`}></textarea>
         </label>
 
         <button
