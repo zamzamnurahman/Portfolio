@@ -102,6 +102,9 @@ const field =
       try {
         const res = await fetch(form.dataset.endpoint!, { method: "POST", body: new FormData(form) });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        // Apps Script answers 200 even when saving fails, so the body decides.
+        const data = await res.json();
+        if (data.result !== "success") throw new Error(data.error || "Message was not saved");
         form.reset();
         showStatus("success");
       } catch (error) {
