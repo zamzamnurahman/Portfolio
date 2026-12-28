@@ -39,16 +39,32 @@ const links = [
         ))
       }
     </ul>
-    <a
-      href={homePath(alt) + path}
-      data-lang-switch
-      hreflang={alt}
-      lang={alt}
-      aria-label={t("nav.switch")}
-      class="shrink-0 btn btn-outline rounded-xl px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase"
-    >
-      {alt}
-    </a>
+    <div class="flex shrink-0 gap-1.5">
+      {/* Needs JS; without it the page follows the system. */}
+      <button
+        type="button"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label={t("nav.dark")}
+        title={t("nav.dark")}
+        class="btn btn-outline hidden cursor-pointer in-[.js]:grid place-items-center rounded-xl px-2"
+      >
+        <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="dark:hidden" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"></path>
+          <path class="hidden dark:block" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+      <a
+        href={homePath(alt) + path}
+        data-lang-switch
+        hreflang={alt}
+        lang={alt}
+        aria-label={t("nav.switch")}
+        class="shrink-0 btn btn-outline rounded-xl px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase"
+      >
+        {alt}
+      </a>
+    </div>
   </nav>
 </header>
 

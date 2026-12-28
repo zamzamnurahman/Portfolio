@@ -20,7 +20,7 @@ const t = useTranslations(lang);
       {
         stack.map((tech) => (
           <li class="chip flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[0_1px_0_var(--color-line-2)] sm:px-6 sm:py-4">
-            <img src={tech.icon} alt="" width="36" height="36" draggable="false" class="size-7 sm:size-9" />
+            <img src={tech.icon} alt="" width="36" height="36" draggable="false" class:list={["size-7 sm:size-9", tech.mono && "dark:invert"]} />
             <span class="display text-xl whitespace-nowrap sm:text-3xl">{tech.name}</span>
           </li>
         ))

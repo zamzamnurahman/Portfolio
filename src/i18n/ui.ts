@@ -21,6 +21,7 @@ export const ui = {
     "nav.about": "About",
     "nav.contact": "Contact",
     "nav.switch": "Switch language",
+    "nav.dark": "Dark mode",
 
     "hero.cta.primary": "See my projects",
     "hero.cta.secondary": "Get in touch",
@@ -85,6 +86,7 @@ export const ui = {
     "nav.about": "Tentang",
     "nav.contact": "Kontak",
     "nav.switch": "Ganti bahasa",
+    "nav.dark": "Mode gelap",
 
     "hero.cta.primary": "Lihat proyek",
     "hero.cta.secondary": "Hubungi saya",

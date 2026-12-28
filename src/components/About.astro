@@ -26,7 +26,7 @@ const words = profile.aboutLead[lang].split(" ");
 
     <!-- The head rises above the panel; the shoulders are clipped by its rounded corners. -->
     <div class="portrait reveal relative w-full max-w-72 overflow-hidden rounded-b-3xl md:max-w-none">
-      <div aria-hidden="true" class="portrait-panel absolute inset-x-0 top-[17%] bottom-0 rounded-3xl bg-[oklch(84%_0.075_250)]"></div>
+      <div aria-hidden="true" class="portrait-panel absolute inset-x-0 top-[17%] bottom-0 rounded-3xl bg-panel"></div>
       <img
         src={profile.portrait}
         alt={profile.name}
@@ -77,7 +77,7 @@ const words = profile.aboutLead[lang].split(" ");
 
   @keyframes light-up {
     from {
-      color: oklch(86% 0.01 255);
+      color: var(--color-unlit);
     }
     to {
       color: var(--color-ink);

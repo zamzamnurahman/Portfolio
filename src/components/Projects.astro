@@ -25,7 +25,7 @@ const t = useTranslations(lang);
               data-vt="shot"
               data-vt-slug={p.slug}
               class:list={["shot grid h-64 place-items-center overflow-hidden rounded-2xl p-6 sm:h-80", i === 0 && "md:h-[27rem]"]}
-              style={`background:${p.tint}`}
+              style={`--tint:${p.tint}`}
             >
               <img
                 src={p.image}

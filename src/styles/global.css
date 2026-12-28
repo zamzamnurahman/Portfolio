@@ -8,25 +8,50 @@
   font-display: swap;
 }
 
+/*
+ * Dark mode. Every colour token holds both values through light-dark(), which
+ * follows color-scheme. That is the system setting, unless the navbar button has
+ * put data-theme on <html> (see Base.astro). Use the dark: variant only for
+ * things a colour token cannot express.
+ */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+}
+
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: oklch(99% 0.003 250);
-  --color-surface: oklch(100% 0 0);
-  --color-ink: oklch(23% 0.05 260);
-  --color-ink-2: oklch(37% 0.035 260);
-  --color-ink-3: oklch(50% 0.028 260);
-  --color-ink-4: oklch(67% 0.012 255);
-  --color-line: oklch(91% 0.018 255);
-  --color-line-2: oklch(96% 0.012 255);
-  --color-accent: oklch(58% 0.19 255);
-  --color-accent-ink: oklch(48% 0.18 255);
-  --color-accent-soft: oklch(95.5% 0.025 255);
+  --color-bg: light-dark(oklch(99% 0.003 250), oklch(17% 0.02 260));
+  --color-surface: light-dark(oklch(100% 0 0), oklch(21.5% 0.025 260));
+  --color-ink: light-dark(oklch(23% 0.05 260), oklch(95% 0.01 255));
+  --color-ink-2: light-dark(oklch(37% 0.035 260), oklch(84% 0.015 255));
+  --color-ink-3: light-dark(oklch(50% 0.028 260), oklch(72% 0.02 255));
+  --color-ink-4: light-dark(oklch(67% 0.012 255), oklch(54% 0.025 255));
+  --color-line: light-dark(oklch(91% 0.018 255), oklch(31% 0.03 258));
+  --color-line-2: light-dark(oklch(96% 0.012 255), oklch(25% 0.028 258));
+  --color-accent: light-dark(oklch(58% 0.19 255), oklch(70% 0.15 252));
+  --color-accent-ink: light-dark(oklch(48% 0.18 255), oklch(77% 0.12 250));
+  --color-accent-soft: light-dark(oklch(95.5% 0.025 255), oklch(25% 0.05 257));
 
-  --shadow-soft: 0 14px 32px oklch(19% 0.02 255 / 0.08);
-  --shadow-lift: 0 22px 48px oklch(19% 0.02 255 / 0.14);
+  /* Solid blue that always carries white text. */
+  --color-accent-fill: light-dark(oklch(48% 0.18 255), oklch(52% 0.18 255));
+  --color-panel: light-dark(oklch(84% 0.075 250), oklch(47% 0.09 252));
+  --color-panel-hover: light-dark(oklch(78% 0.11 250), oklch(53% 0.12 252));
+  --color-glow: light-dark(oklch(88% 0.07 250 / 0.55), oklch(45% 0.12 255 / 0.35));
+  --color-unlit: light-dark(oklch(86% 0.01 255), oklch(36% 0.02 258));
+  --color-screen: light-dark(oklch(23% 0.05 260), oklch(26% 0.04 260));
+
+  --shadow-soft: 0 14px 32px light-dark(oklch(19% 0.02 255 / 0.08), oklch(0% 0 0 / 0.35));
+  --shadow-lift: 0 22px 48px light-dark(oklch(19% 0.02 255 / 0.14), oklch(0% 0 0 / 0.5));
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -60,6 +85,16 @@
 
 @layer base {
   html {
+    color-scheme: light dark;
+
+    &[data-theme="light"] {
+      color-scheme: light;
+    }
+
+    &[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
   }
@@ -189,7 +224,7 @@
 }
 
 .btn-solid {
-  --btn-bg: var(--color-accent-ink);
+  --btn-bg: var(--color-accent-fill);
   --btn-fill: var(--color-ink);
   color: white;
 }
@@ -250,7 +285,9 @@
     box-shadow 0.5s var(--ease-out-expo);
 }
 
+/* Behind the app screens. Dimmed in dark mode so the pastels do not glare. */
 .shot {
+  background: light-dark(var(--tint), color-mix(in oklab, var(--tint), black 16%));
   transition: border-radius 0.6s var(--ease-out-expo);
 }
 
@@ -268,11 +305,11 @@
 @media (hover: hover) {
   .btn:hover {
     background-size: 100% 100%;
+    color: var(--color-bg);
   }
 
   .btn-outline:hover {
     border-color: var(--color-ink);
-    color: white;
   }
 
   .sweep:hover,
@@ -292,10 +329,11 @@
 
   .step:hover .step-dot {
     background-color: var(--color-ink);
+    color: var(--color-bg);
   }
 
   .portrait:hover .portrait-panel {
-    background-color: oklch(78% 0.11 250);
+    background-color: var(--color-panel-hover);
   }
 
   .field:hover > span {
@@ -689,6 +727,43 @@
 /* Only the new name travels: a crossfade of two weights would look doubled. */
 ::view-transition-old(project-title) {
   opacity: 0;
+}
+
+/*
+ * Theme change: the new theme opens as a circle from the navbar button, over the
+ * old one. Base.astro sets the class and the circle's position.
+ */
+.theme-change {
+  /* The bar changes with the rest of the page. */
+  .site-nav {
+    view-transition-name: none;
+  }
+
+  /* Colours switch at once inside the circle instead of fading on their own. */
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+
+  &::view-transition-old(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  &::view-transition-new(root) {
+    animation: theme-open 0.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+    mix-blend-mode: normal;
+  }
+}
+
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--theme-x) var(--theme-y));
+  }
+  to {
+    clip-path: circle(var(--theme-r) at var(--theme-x) var(--theme-y));
+  }
 }
 
 @keyframes page-out {
