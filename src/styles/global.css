@@ -1,22 +1,34 @@
 @import "tailwindcss";
 
+/* Self-hosted so the titles never wait on a third party. License: SIL OFL. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/fonts/bricolage-latin.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
+  --font-display: "Bricolage Grotesque", "Geist", ui-sans-serif, system-ui, sans-serif;
+
   --color-bg: oklch(99% 0.003 250);
   --color-surface: oklch(100% 0 0);
-  --color-ink: oklch(19% 0.02 255);
-  --color-ink-2: oklch(35% 0.018 255);
-  --color-ink-3: oklch(52% 0.014 255);
+  --color-ink: oklch(23% 0.05 260);
+  --color-ink-2: oklch(37% 0.035 260);
+  --color-ink-3: oklch(50% 0.028 260);
   --color-ink-4: oklch(67% 0.012 255);
-  --color-line: oklch(92% 0.006 255);
-  --color-line-2: oklch(96% 0.004 255);
+  --color-line: oklch(91% 0.018 255);
+  --color-line-2: oklch(96% 0.012 255);
   --color-accent: oklch(58% 0.19 255);
   --color-accent-ink: oklch(48% 0.18 255);
   --color-accent-soft: oklch(95.5% 0.025 255);
 
   --shadow-soft: 0 14px 32px oklch(19% 0.02 255 / 0.08);
   --shadow-lift: 0 22px 48px oklch(19% 0.02 255 / 0.14);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-rise-in: rise-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-marquee: marquee var(--marquee-duration, 40s) linear infinite;
@@ -89,19 +101,534 @@
   padding-inline: 1.5rem;
 }
 
+@utility display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* Keep the tight large-size letterforms on phones too, where lines are widest. */
+.title,
+.weight-in {
+  font-variation-settings: "opsz" 96;
+}
+
+/* Big titles, see components/Title.astro. */
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.title-accent {
+  color: var(--color-accent);
+}
+
+.title-line {
+  display: block;
+}
+
+.title-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.title i {
+  display: inline-block;
+  font-style: normal;
+  transition: font-weight 0.35s var(--ease-out-expo);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .title:not(.is-visible) i {
+    font-weight: 300;
+    transition: none;
+  }
+
+  .js .title.is-visible i {
+    animation: thicken 0.9s calc(var(--i) * 28ms) var(--ease-out-expo) backwards;
+  }
+}
+
+@keyframes thicken {
+  from { font-weight: 300; }
+  40% { font-weight: 800; }
+  to { font-weight: 700; }
+}
+
 /* Scroll reveal: elements start hidden only when JS is running (html.js). */
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition:
     opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s;
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+/* Section titles start thin and thicken once in view. */
+.js .weight-in {
+  font-weight: 300;
+  transition: font-weight 1.1s var(--ease-out-expo);
+}
+
+.js .weight-in.is-visible {
+  font-weight: 700;
+}
+
+/*
+ * Hover. Movement is limited to real pointers and skipped for reduced motion;
+ * colour changes always apply.
+ */
+.btn {
+  background: linear-gradient(var(--btn-fill), var(--btn-fill)) bottom / 100% 0 no-repeat var(--btn-bg);
+  transition:
+    background-size 0.4s var(--ease-out-expo),
+    color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.4s var(--ease-out-expo),
+    transform 0.4s var(--ease-out-expo);
+}
+
+.btn-solid {
+  --btn-bg: var(--color-accent-ink);
+  --btn-fill: var(--color-ink);
+  color: white;
+}
+
+.btn-outline {
+  --btn-bg: var(--color-surface);
+  --btn-fill: var(--color-ink);
+  border: 1px solid var(--color-line);
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* A line that runs in from the left. --sweep-base is the resting line. */
+.sweep {
+  background:
+    linear-gradient(currentColor, currentColor) left bottom / 0 1.5px no-repeat,
+    linear-gradient(var(--sweep-base, transparent), var(--sweep-base, transparent)) left bottom / 100% 1.5px no-repeat;
+  padding-bottom: 0.15em;
+  transition:
+    background-size 0.45s var(--ease-out-expo),
+    color 0.25s;
+}
+
+.nav-link[aria-current] {
+  color: var(--color-accent-ink);
+  background-size:
+    100% 1.5px,
+    100% 1.5px;
+}
+
+.nudge {
+  display: inline-block;
+  margin-left: 0.35em;
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.nudge-back {
+  margin-left: 0;
+}
+
+.wiggle,
+.item-icon,
+.step-dot,
+.chip,
+.chip img,
+.shot-img,
+.field > span,
+.focus-list > li {
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    scale 0.7s var(--ease-out-expo),
+    opacity 0.3s,
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    box-shadow 0.5s var(--ease-out-expo);
+}
+
+.shot {
+  transition: border-radius 0.6s var(--ease-out-expo);
+}
+
+.portrait-panel {
+  transform-origin: bottom;
+  transition:
+    background-color 0.5s,
+    transform 0.6s var(--ease-out-expo);
+}
+
+.field:focus-within > span {
+  color: var(--color-accent-ink);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    background-size: 100% 100%;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--color-ink);
+    color: white;
+  }
+
+  .sweep:hover,
+  .group:hover .sweep {
+    background-size:
+      100% 1.5px,
+      100% 1.5px;
+  }
+
+  .chip:hover {
+    border-color: var(--color-ink);
+  }
+
+  .focus-list:hover > li:not(:hover) {
+    opacity: 0.45;
+  }
+
+  .step:hover .step-dot {
+    background-color: var(--color-ink);
+  }
+
+  .portrait:hover .portrait-panel {
+    background-color: oklch(78% 0.11 250);
+  }
+
+  .field:hover > span {
+    color: var(--color-ink);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover:not(:active) {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .wiggle:hover,
+  a:hover > .wiggle {
+    transform: rotate(-10deg) scale(1.2);
+  }
+
+  .group:hover .nudge {
+    transform: translateX(0.35em);
+  }
+
+  .group:hover .nudge-back {
+    transform: translateX(-0.35em);
+  }
+
+  .group:hover .shot,
+  .shot.group:hover {
+    border-radius: 2.75rem;
+  }
+
+  .group:hover .shot-img {
+    transform: rotate(-1.5deg);
+    scale: 1.06;
+  }
+
+  .chip:hover {
+    transform: translateY(-5px);
+    /* Small enough to fit inside the row, which clips its overflow. */
+    box-shadow: 0 6px 8px -2px oklch(19% 0.02 255 / 0.14);
+  }
+
+  .chip:hover img {
+    transform: rotate(-12deg) scale(1.2);
+  }
+
+  .focus-list > li:hover {
+    transform: translateX(0.5rem);
+  }
+
+  .focus-list > li:hover .item-icon {
+    transform: rotate(-6deg) scale(1.1);
+  }
+
+  .step:hover .step-dot {
+    transform: scale(1.25);
+  }
+
+  /* The panel shrinks rather than the photo growing, which would crop the hair. */
+  .portrait:hover .portrait-panel {
+    transform: scale(0.94, 0.9);
+  }
+
+  .field:hover > span {
+    transform: translateX(0.25rem);
+  }
+
+  .js .weight-in.is-visible:hover {
+    font-weight: 400;
+    transition-duration: 0.5s;
+  }
+
+  .contact-card:hover {
+    box-shadow: var(--shadow-lift);
+  }
+}
+
+/* The section rules that scrolling draws in. */
+.draw-line {
+  position: relative;
+}
+
+.draw-line::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-line);
+  transform-origin: left;
+}
+
+/*
+ * Scroll effects, one per section. They animate translate and scale, leaving
+ * transform free for the hover and reveal effects above. Browsers without
+ * scroll timelines still get the reveals.
+ *
+ * Keep the longhands: the CSS minifier folds a timeline into the `animation`
+ * shorthand, which browsers reject. Named timelines are used inside
+ * overflow-hidden boxes, where view() would track the box instead of the page.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero .title-line,
+    .hero-rest,
+    .shot,
+    .shot-img,
+    .marquee,
+    .draw-line::before,
+    .slide-in,
+    .step,
+    .step-line,
+    .portrait-img,
+    .contact-card,
+    .scroll-footer {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+
+    /* Hero: the lines pull apart as you leave. Tied to the page scroll, so they
+       rest exactly in place at the top on every screen height. */
+    .hero .title-line,
+    .hero-rest {
+      --x: -9%;
+      animation-name: hero-leave;
+      animation-timeline: scroll(root);
+      animation-range: 0px 85svh;
+    }
+
+    .hero .title-line:nth-child(even) {
+      --x: 16%;
+    }
+
+    .hero-rest {
+      --x: 0;
+      --y: 2.5rem;
+    }
+
+    /* Projects: panels grow in, screens drift inside them. */
+    .shot {
+      view-timeline: --shot block;
+      animation-name: grow;
+      animation-range: entry 0% cover 35%;
+    }
+
+    .shot-img {
+      animation-name: drift;
+      animation-timeline: --shot;
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Stack: scrolling pushes the two rows in opposite directions. */
+    .marquee {
+      --x: 7%;
+      margin-inline: -8%;
+      animation-name: push;
+      animation-range: cover 0% cover 100%;
+    }
+
+    .marquee-reverse {
+      --x: -7%;
+    }
+
+    /* Experience and project details: rules draw, entries slide in. */
+    .draw-line::before {
+      animation-name: draw-x;
+      animation-range: entry 0% cover 40%;
+    }
+
+    .slide-in,
+    .step {
+      animation-name: slide-in;
+      animation-range: entry 0% cover 28%;
+    }
+
+    .step-line {
+      transform-origin: top;
+      animation-name: draw-y;
+      animation-range: cover 15% cover 45%;
+    }
+
+    /* About: the portrait rises in front of its panel. */
+    .portrait {
+      view-timeline: --portrait block;
+    }
+
+    .portrait-img {
+      animation-name: rise;
+      animation-timeline: --portrait;
+      animation-range: entry 0% cover 55%;
+    }
+
+    /* Contact: the card comes forward. */
+    .contact-card {
+      animation-name: grow;
+      animation-range: entry 0% cover 40%;
+    }
+
+    .scroll-footer {
+      animation-name: footer-in;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes hero-leave {
+  to { opacity: 0.1; translate: var(--x) var(--y, 0); }
+}
+
+@keyframes grow {
+  from { scale: 0.88; }
+  to { scale: 1; }
+}
+
+@keyframes drift {
+  from { translate: 0 1.25rem; }
+  to { translate: 0 -1.25rem; }
+}
+
+@keyframes push {
+  from { translate: var(--x) 0; }
+  to { translate: calc(var(--x) * -1) 0; }
+}
+
+@keyframes draw-x {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes draw-y {
+  from { scale: 1 0; }
+  to { scale: 1 1; }
+}
+
+@keyframes slide-in {
+  from { translate: 3.5rem 0; }
+  to { translate: 0 0; }
+}
+
+@keyframes rise {
+  from { translate: 0 16%; }
+  to { translate: 0 0; }
+}
+
+@keyframes footer-in {
+  from { opacity: 0; translate: 0 -2rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+/*
+ * Page transitions. The browser animates between pages by itself; browsers
+ * without support simply load the next page. Base.astro turns them on and names
+ * the shared parts.
+ */
+.site-nav {
+  view-transition-name: site-nav;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.6s;
+  animation-timing-function: var(--ease-out-expo);
+}
+
+/* The bar stays put above everything else. */
+::view-transition-group(site-nav) {
+  z-index: 10;
+}
+
+::view-transition-old(root) {
+  animation: page-out 0.3s ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 0.6s 0.12s var(--ease-out-expo) both;
+}
+
+/* Going back to the list runs the other way. */
+:root:active-view-transition-type(back) {
+  --page-shift: -1;
+}
+
+::view-transition-group(project-shot) {
+  overflow: clip;
+  border-radius: 1.5rem;
+}
+
+::view-transition-old(project-shot),
+::view-transition-new(project-shot) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The name travels in front of the panel. */
+::view-transition-group(project-title) {
+  z-index: 5;
+}
+
+/* Scale the name by height, so its letters never look squashed. */
+::view-transition-old(project-title),
+::view-transition-new(project-title) {
+  width: auto;
+  height: 100%;
+  animation: none;
+}
+
+/* Only the new name travels: a crossfade of two weights would look doubled. */
+::view-transition-old(project-title) {
+  opacity: 0;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--page-shift, 1) * -2rem));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--page-shift, 1) * 3.5rem));
+  }
 }
 
 .marquee:hover .marquee-track {
@@ -124,6 +651,10 @@
   .js .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .js .weight-in {
+    font-weight: 700;
   }
 
   .marquee-track {

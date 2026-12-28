@@ -9,12 +9,12 @@ import { ui } from "../i18n/ui";
       {
         (["en", "id"] as const).map((l) => (
           <div lang={l}>
-            <p class="text-7xl font-semibold tracking-[-0.04em] text-ink-4">404</p>
-            <h1 class="mt-4 text-2xl font-semibold tracking-[-0.02em]">{ui[l]["404.title"]}</h1>
+            <p class="display text-8xl text-accent">404</p>
+            <h1 class="mt-4 display text-2xl">{ui[l]["404.title"]}</h1>
             <p class="mt-2 text-ink-3">{ui[l]["404.body"]}</p>
             <a
               href={l === "en" ? "/" : "/id/"}
-              class="mt-6 inline-flex rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
+              class="btn btn-solid mt-6 inline-flex rounded-full px-5 py-3 text-sm font-semibold"
             >
               {ui[l]["404.home"]}
             </a>

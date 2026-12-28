@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import displayFont from "../assets/fonts/bricolage-latin.woff2?url";
 import { homePath, languages, useTranslations, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -47,15 +48,52 @@ const ogImage = new URL("/img/og.png", site).href;
     <meta name="theme-color" content="#fcfcfd" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    {/* Inline, because the browser may check this before the stylesheet has loaded. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script is:inline>
       document.documentElement.classList.add("js");
+
+      // Page transitions (see "Page transitions" in global.css). The project being
+      // opened or left gets shared names, so its card turns into the detail page
+      // and back. This has to run before the first paint, hence inline.
+      (() => {
+        const slugOf = (url) => (url ? /\/projects\/([^/]+)/.exec(new URL(url).pathname)?.[1] : undefined);
+        const share = (slug, transition) => {
+          const parts = slug ? [...document.querySelectorAll(`[data-vt-slug="${CSS.escape(slug)}"]`)] : [];
+          for (const el of parts) el.style.viewTransitionName = `project-${el.dataset.vt}`;
+          const clear = () => parts.forEach((el) => (el.style.viewTransitionName = ""));
+          transition.finished.then(clear, clear);
+          // A skipped transition is harmless: the page just appears.
+          transition.ready?.catch(() => {});
+        };
+        addEventListener("pageswap", (event) => {
+          if (!event.viewTransition) return;
+          share(slugOf(event.activation?.entry?.url) ?? slugOf(location.href), event.viewTransition);
+        });
+        addEventListener("pagereveal", (event) => {
+          if (!event.viewTransition) return;
+          const to = slugOf(location.href);
+          const from = slugOf(window.navigation?.activation?.from?.url);
+          if (from && !to) event.viewTransition.types?.add("back");
+          share(to ?? from, event.viewTransition);
+        });
+      })();
     </script>
+    <!-- Hold the first paint until the whole page is parsed, so the shared parts exist. -->
+    <link rel="expect" href="#page-end" blocking="render" />
   </head>
   <body id="top" class="relative min-h-screen">
     <div
@@ -63,10 +101,16 @@ const ogImage = new URL("/img/og.png", site).href;
       class="pattern-dots pointer-events-none fixed inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_72%)]"
     >
     </div>
+    <!-- A faint blue light behind the first screen. -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(48rem_30rem_at_82%_12%,oklch(88%_0.07_250_/_0.55),transparent_70%)]"
+    >
+    </div>
     <slot />
 
     <script>
-      const targets = document.querySelectorAll<HTMLElement>(".reveal");
+      const targets = document.querySelectorAll<HTMLElement>(".reveal, .weight-in, .title");
       if (!("IntersectionObserver" in window)) {
         targets.forEach((el) => el.classList.add("is-visible"));
       } else {
@@ -84,5 +128,6 @@ const ogImage = new URL("/img/og.png", site).href;
         targets.forEach((el) => io.observe(el));
       }
     </script>
+    <div id="page-end" hidden></div>
   </body>
 </html>

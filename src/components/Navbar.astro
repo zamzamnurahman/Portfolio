@@ -15,24 +15,24 @@ const home = path ? homePath(lang) : "";
 
 const links = [
   { href: `${home}#projects`, label: t("nav.projects") },
-  { href: `${home}#stack`, label: t("nav.stack"), desktopOnly: true },
+  { href: `${home}#stack`, label: t("nav.stack") },
   { href: `${home}#experience`, label: t("nav.experience") },
   { href: `${home}#about`, label: t("nav.about") },
   { href: `${home}#contact`, label: t("nav.contact") },
 ];
 ---
 
-<header class="fixed inset-x-0 top-4 z-50 px-4">
+<header class="site-nav fixed inset-x-0 top-4 z-50 px-4">
   <nav
     aria-label="Main"
-    class="mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-2xl border border-line bg-bg/85 py-2 pr-2 pl-3 sm:pl-4 shadow-lift backdrop-blur-xl sm:gap-5"
+    class="mx-auto flex w-fit max-w-[calc(100vw-2rem)] items-center gap-2.5 rounded-2xl border border-line bg-bg/85 py-2 pr-2 sm:pl-4 shadow-lift backdrop-blur-xl sm:gap-5"
   >
-    <a href={path ? homePath(lang) : "#top"} class="hidden shrink-0 text-sm font-semibold tracking-tight sm:block">ZN</a>
-    <ul class="flex items-center gap-x-2.5 overflow-x-auto text-[13px] sm:text-sm text-ink-3 sm:gap-x-5 [scrollbar-width:none]">
+    <a href={path ? homePath(lang) : "#top"} class="hidden shrink-0 display wiggle text-lg sm:block">ZN</a>
+    <ul data-nav-links class="flex items-center gap-x-2.5 overflow-x-auto text-[13px] sm:text-sm text-ink-3 sm:gap-x-5 [scrollbar-width:none] max-sm:px-3 max-sm:[mask-image:linear-gradient(to_right,transparent,black_0.75rem,black_calc(100%-0.75rem),transparent)]">
       {
         links.map((link) => (
-          <li class:list={["shrink-0", link.desktopOnly && "hidden sm:block"]}>
-            <a href={link.href} class="transition-colors hover:text-ink">
+          <li class="shrink-0">
+            <a href={link.href} class="nav-link sweep inline-block py-1 transition-colors hover:text-ink">
               {link.label}
             </a>
           </li>
@@ -45,7 +45,7 @@ const links = [
       hreflang={alt}
       lang={alt}
       aria-label={t("nav.switch")}
-      class="shrink-0 rounded-xl border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold tracking-wide text-ink-2 uppercase transition-colors hover:border-ink-4 hover:text-ink"
+      class="shrink-0 btn btn-outline rounded-xl px-2.5 py-1.5 text-xs font-semibold tracking-wide uppercase"
     >
       {alt}
     </a>
@@ -59,4 +59,43 @@ const links = [
       if (location.hash) link.hash = location.hash;
     });
   });
+
+  // Mark the link of the section being read. Only the home page has bare "#id" links.
+  const list = document.querySelector<HTMLElement>("[data-nav-links]");
+  const items = [...(list?.querySelectorAll<HTMLAnchorElement>('a[href^="#"]') ?? [])].flatMap((link) => {
+    const section = document.getElementById(link.hash.slice(1));
+    return section ? [{ link, section }] : [];
+  });
+
+  if (list && items.length) {
+    let current: HTMLAnchorElement | undefined;
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      const line = innerHeight * 0.4;
+      const active = atEnd
+        ? items.at(-1)
+        : items.findLast(({ section }) => section.getBoundingClientRect().top <= line);
+      if (active?.link === current) return;
+
+      current?.removeAttribute("aria-current");
+      current = active?.link;
+      current?.setAttribute("aria-current", "location");
+      // On narrow phones the list scrolls sideways, so bring the active link into view.
+      if (current && list.scrollWidth > list.clientWidth) {
+        const box = current.getBoundingClientRect();
+        const left = box.left - list.getBoundingClientRect().left + list.scrollLeft;
+        list.scrollTo({ left: left - (list.clientWidth - box.width) / 2 });
+      }
+    };
+    const request = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    update();
+  }
 </script>

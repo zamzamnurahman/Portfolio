@@ -9,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const words = profile.aboutLead[lang].split(" ");
 ---
 
 <section id="about" aria-labelledby="about-title" class="py-20 sm:py-28">
@@ -16,22 +17,70 @@ const t = useTranslations(lang);
     <div>
       <SectionHeading id="about-title" title={t("about.title")} />
       <div class="reveal max-w-2xl space-y-5 text-lg leading-relaxed text-ink-3">
-        <p class="text-xl font-medium text-ink">{profile.aboutLead[lang]}</p>
+        <p class="lead" style={`--n:${words.length}`}>
+          {words.map((word, i) => <Fragment><span style={`--i:${i}`}>{word}</span>{" "}</Fragment>)}
+        </p>
         {profile.about.map((p) => <p>{p[lang]}</p>)}
       </div>
     </div>
 
     <!-- The head rises above the panel; the shoulders are clipped by its rounded corners. -->
-    <div class="reveal relative w-full max-w-72 overflow-hidden rounded-b-3xl md:max-w-none">
-      <div aria-hidden="true" class="absolute inset-x-0 top-[17%] bottom-0 rounded-3xl bg-[oklch(84%_0.075_250)]"></div>
+    <div class="portrait reveal relative w-full max-w-72 overflow-hidden rounded-b-3xl md:max-w-none">
+      <div aria-hidden="true" class="portrait-panel absolute inset-x-0 top-[17%] bottom-0 rounded-3xl bg-[oklch(84%_0.075_250)]"></div>
       <img
         src={profile.portrait}
         alt={profile.name}
         width="890"
         height="960"
         loading="lazy"
-        class="relative block h-auto w-full"
+        class="portrait-img relative block h-auto w-full"
       />
     </div>
   </div>
 </section>
+
+<style>
+  .lead {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.15;
+    text-wrap: pretty;
+    view-timeline: --lead block;
+  }
+
+  .lead span {
+    display: inline-block;
+    transition: transform 0.35s var(--ease-out-expo);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .lead span:hover {
+      transform: translateY(-0.12em) rotate(-2deg);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .lead span {
+        /* Longhands on purpose: the CSS minifier folds the timeline into the
+           `animation` shorthand, which browsers reject. */
+        animation-name: light-up;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --lead;
+        animation-range: cover calc(18% + var(--i) / var(--n) * 30%) cover calc(26% + var(--i) / var(--n) * 30%);
+      }
+    }
+  }
+
+  @keyframes light-up {
+    from {
+      color: oklch(86% 0.01 255);
+    }
+    to {
+      color: var(--color-ink);
+    }
+  }
+</style>

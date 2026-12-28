@@ -1,6 +1,7 @@
 ---
 import { profile, socials } from "../data/profile";
 import { useTranslations, type Lang } from "../i18n/ui";
+import Title from "./Title.astro";
 import SocialIcon from "./SocialIcon.astro";
 
 interface Props {
@@ -9,31 +10,27 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
-// Word joiner after hyphens keeps words like "sehari-hari" on one line.
-const tagline = profile.tagline[lang].replaceAll("-", "-\u2060");
 ---
 
-<section class="container-page pt-28 pb-12 sm:pt-36 sm:pb-20">
+<section class="hero container-page pt-28 pb-12 sm:pt-36 sm:pb-20">
   <div class="animate-rise-in">
     <p class="text-lg font-semibold tracking-[-0.01em]">{profile.name}</p>
     <p class="text-ink-3">{profile.role[lang]}</p>
 
-    <h1 class="mt-6 max-w-4xl text-[clamp(2.3rem,6.4vw,4.4rem)] leading-[1.06] font-semibold tracking-[-0.04em] text-balance">
-      {tagline}
-    </h1>
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-ink-3 sm:text-xl">{profile.intro[lang]}</p>
+    <Title lines={profile.tagline[lang]} accent={profile.taglineAccent[lang]} class="mt-6 text-[clamp(1.9rem,10.2vw,6.6rem)]" />
+    <p class="hero-rest mt-8 max-w-2xl text-lg leading-relaxed text-pretty text-ink-3 sm:text-xl">{profile.intro[lang]}</p>
 
-    <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-6">
+    <div class="hero-rest mt-9 flex flex-wrap items-center gap-x-6 gap-y-6">
       <div class="flex flex-wrap gap-3">
         <a
           href="#projects"
-          class="inline-flex rounded-full bg-ink px-6 py-3.5 font-semibold text-white transition-colors hover:bg-ink-2"
+          class="btn btn-solid inline-flex rounded-full px-6 py-3.5 font-semibold"
         >
           {t("hero.cta.primary")}
         </a>
         <a
           href="#contact"
-          class="inline-flex rounded-full border border-line bg-surface px-6 py-3.5 font-semibold transition-colors hover:border-ink-4"
+          class="btn btn-outline inline-flex rounded-full px-6 py-3.5 font-semibold"
         >
           {t("hero.cta.secondary")}
         </a>
@@ -48,9 +45,9 @@ const tagline = profile.tagline[lang].replaceAll("-", "-\u2060");
                 rel="noopener noreferrer"
                 aria-label={`${s.label}: ${s.handle}`}
                 title={s.label}
-                class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors hover:bg-line-2 hover:text-ink"
+                class="grid size-11 place-items-center rounded-full text-ink-3 transition-colors hover:bg-accent-ink hover:text-white"
               >
-                <SocialIcon icon={s.icon} class="size-5" />
+                <SocialIcon icon={s.icon} class="wiggle size-5" />
               </a>
             </li>
           ))

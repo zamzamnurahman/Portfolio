@@ -1,4 +1,4 @@
-import type { Localized } from "../i18n/ui";
+import type { Lang, Localized } from "../i18n/ui";
 
 // Source: CV 2026.
 export const profile = {
@@ -9,10 +9,13 @@ export const profile = {
     en: "Mobile Software Engineer, Android, iOS and Flutter",
     id: "Mobile Software Engineer, Android, iOS, dan Flutter",
   } satisfies Localized,
+  /** The headline, broken into lines by hand for each language. */
   tagline: {
-    en: "I turn everyday problems into working mobile apps.",
-    id: "Saya mengubah masalah sehari-hari menjadi aplikasi yang berguna.",
-  } satisfies Localized,
+    en: ["I turn", "everyday problems", "into working", "mobile apps."],
+    id: ["Saya mengubah", "masalah sehari-hari", "menjadi aplikasi", "yang berguna."],
+  } satisfies Record<Lang, string[]>,
+  /** The word of the tagline shown in blue. */
+  taglineAccent: { en: "apps.", id: "aplikasi" } satisfies Localized,
   intro: {
     en: "About three years of building Android, iOS and Flutter apps. I currently develop a white-label mobile booking engine for 59 hotels at PT Sarana Digital Ritel.",
     id: "Sekitar tiga tahun membangun aplikasi Android, iOS, dan Flutter. Saat ini saya mengembangkan mobile booking engine white-label untuk 59 hotel di PT Sarana Digital Ritel.",
