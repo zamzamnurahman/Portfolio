@@ -1,5 +1,7 @@
 ---
 import "../styles/global.css";
+import displayFont from "../assets/fonts/bricolage-latin.woff2?url";
+import { settings } from "../data/settings";
 import { homePath, languages, useTranslations, type Lang } from "../i18n/ui";
 
 interface Props {
@@ -18,7 +20,7 @@ const pageTitle = title ?? t("meta.title");
 const pageDescription = description ?? t("meta.description");
 const site = Astro.site ?? new URL(Astro.url.origin);
 const canonical = new URL(Astro.url.pathname, site).href;
-const ogImage = new URL("/img/og.png", site).href;
+const ogImage = new URL(settings.ogImage, site).href;
 ---
 
 <!doctype html>
@@ -44,18 +46,122 @@ const ogImage = new URL("/img/og.png", site).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:locale" content={lang === "id" ? "id_ID" : "en_US"} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#fcfcfd" />
+    <meta name="theme-color" content="#fafcfe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    {/* Inline, because the browser may check this before the stylesheet has loaded. */}
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <script is:inline>
       document.documentElement.classList.add("js");
+
+      // Theme: follows the system until the navbar button saves a choice. Runs
+      // before the first paint, so a saved theme never flashes the other one.
+      (() => {
+        const root = document.documentElement;
+        const system = matchMedia("(prefers-color-scheme: dark)");
+        const bars = [...document.querySelectorAll('meta[name="theme-color"]')];
+        const colors = bars.map((bar) => bar.content);
+        let saved = null;
+        const isDark = () => (saved ? saved === "dark" : system.matches);
+        const apply = () => {
+          if (saved) root.dataset.theme = saved;
+          else delete root.dataset.theme;
+          bars.forEach((bar, i) => (bar.content = saved ? colors[saved === "dark" ? 1 : 0] : colors[i]));
+          document.querySelector("[data-theme-toggle]")?.setAttribute("aria-pressed", String(isDark()));
+        };
+        const load = () => {
+          // Storage can be blocked; the button then works for this page only.
+          try {
+            const value = localStorage.getItem("theme");
+            saved = value === "dark" || value === "light" ? value : null;
+          } catch {}
+          apply();
+        };
+        load();
+        document.addEventListener("DOMContentLoaded", apply);
+        system.addEventListener("change", apply);
+        // Another tab changed it, or this page came back from the back/forward cache.
+        addEventListener("storage", load);
+        addEventListener("pageshow", (event) => event.persisted && load());
+        // The new theme opens as a circle from the button (see "Theme change" in
+        // global.css). Without support, or with reduced motion, it just switches.
+        let running = null;
+        const reveal = (button) => {
+          if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return apply();
+          const box = button.getBoundingClientRect();
+          const x = box.left + box.width / 2;
+          const y = box.top + box.height / 2;
+          root.style.setProperty("--theme-x", `${x}px`);
+          root.style.setProperty("--theme-y", `${y}px`);
+          root.style.setProperty("--theme-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+          root.classList.add("theme-change");
+          const transition = (running = document.startViewTransition(apply));
+          const clear = () => {
+            // A quick second click has already started the next one.
+            if (running === transition) root.classList.remove("theme-change");
+          };
+          transition.finished.then(clear, clear);
+          transition.ready.catch(() => {});
+        };
+        document.addEventListener("click", (event) => {
+          const button = document.querySelector("[data-theme-toggle]");
+          if (!button) return;
+          // While the circle opens, the browser sends every click to <html>, so go by position.
+          const box = button.getBoundingClientRect();
+          const inside =
+            event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+          const covered = event.target === root && root.classList.contains("theme-change");
+          if (!button.contains(event.target) && !(covered && inside)) return;
+          saved = isDark() ? "light" : "dark";
+          try {
+            localStorage.setItem("theme", saved);
+          } catch {}
+          reveal(button);
+        });
+      })();
+
+      // Page transitions (see "Page transitions" in global.css). The project being
+      // opened or left gets shared names, so its card turns into the detail page
+      // and back. This has to run before the first paint, hence inline.
+      (() => {
+        const slugOf = (url) => (url ? /\/projects\/([^/]+)/.exec(new URL(url).pathname)?.[1] : undefined);
+        const share = (slug, transition) => {
+          const parts = slug ? [...document.querySelectorAll(`[data-vt-slug="${CSS.escape(slug)}"]`)] : [];
+          for (const el of parts) el.style.viewTransitionName = `project-${el.dataset.vt}`;
+          const clear = () => parts.forEach((el) => (el.style.viewTransitionName = ""));
+          transition.finished.then(clear, clear);
+          // A skipped transition is harmless: the page just appears.
+          transition.ready?.catch(() => {});
+        };
+        addEventListener("pageswap", (event) => {
+          if (!event.viewTransition) return;
+          share(slugOf(event.activation?.entry?.url) ?? slugOf(location.href), event.viewTransition);
+        });
+        addEventListener("pagereveal", (event) => {
+          if (!event.viewTransition) return;
+          const to = slugOf(location.href);
+          const from = slugOf(window.navigation?.activation?.from?.url);
+          if (from && !to) event.viewTransition.types?.add("back");
+          share(to ?? from, event.viewTransition);
+        });
+      })();
     </script>
+    <!-- Hold the first paint until the whole page is parsed, so the shared parts exist. -->
+    <link rel="expect" href="#page-end" blocking="render" />
   </head>
   <body id="top" class="relative min-h-screen">
     <div
@@ -63,10 +169,16 @@ const ogImage = new URL("/img/og.png", site).href;
       class="pattern-dots pointer-events-none fixed inset-0 -z-10 opacity-70 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_72%)]"
     >
     </div>
+    <!-- A faint blue light behind the first screen. -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[46rem] bg-[radial-gradient(48rem_30rem_at_82%_12%,var(--color-glow),transparent_70%)]"
+    >
+    </div>
     <slot />
 
     <script>
-      const targets = document.querySelectorAll<HTMLElement>(".reveal");
+      const targets = document.querySelectorAll<HTMLElement>(".reveal, .weight-in, .title");
       if (!("IntersectionObserver" in window)) {
         targets.forEach((el) => el.classList.add("is-visible"));
       } else {
@@ -84,5 +196,6 @@ const ogImage = new URL("/img/og.png", site).href;
         targets.forEach((el) => io.observe(el));
       }
     </script>
+    <div id="page-end" hidden></div>
   </body>
 </html>

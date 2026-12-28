@@ -10,8 +10,8 @@ const { id, title } = Astro.props;
 <section
   id={id}
   aria-labelledby={`${id}-title`}
-  class="grid gap-5 border-t border-line py-12 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 sm:py-16"
+  class="grid gap-5 draw-line py-12 md:grid-cols-[13rem_minmax(0,1fr)] md:gap-12 sm:py-16"
 >
-  <h2 id={`${id}-title`} class="text-xl font-semibold tracking-[-0.02em]">{title}</h2>
+  <h2 id={`${id}-title`} class="display text-2xl md:sticky md:top-28 md:self-start">{title}</h2>
   <div class="max-w-2xl min-w-0"><slot /></div>
 </section>

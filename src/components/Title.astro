@@ -1,0 +1,70 @@
+---
+/** Big title whose letters thicken in a wave, then thin out near the cursor. */
+interface Props {
+  /** One string per line, broken by hand. */
+  lines: string[];
+  /** One word of the title to show in blue, exactly as written in `lines`. */
+  accent?: string;
+  as?: "h1" | "h2";
+  id?: string;
+  class?: string;
+  /** Project whose card this title grows out of during page transitions. */
+  slug?: string;
+}
+
+const { lines, accent, as: Tag = "h1", id, class: className, slug } = Astro.props;
+let n = 0;
+const split = lines.map((line) => line.split(" ").map((word) => ({ blue: word === accent, chars: [...word].map((char) => ({ char, i: n++ })) })));
+---
+
+<Tag id={id} class:list={["title", className]} data-title data-vt={slug && "title"} data-vt-slug={slug}>
+  {/* Letters are separate elements for the animation, so screen readers get the whole sentence here. */}
+  <span class="sr-only">{lines.join(" ")}</span>
+  <span aria-hidden="true">
+    {split.map((words) => (
+      <span class="title-line">{words.map(({ blue, chars }) => <Fragment><span class:list={["title-word", blue && "title-accent"]}>{chars.map(({ char, i }) => <i style={`--i:${i}`}>{char}</i>)}</span>{" "}</Fragment>)}</span>
+    ))}
+  </span>
+</Tag>
+
+<script>
+  const REST = 700;
+  const LIGHT = 250;
+
+  if (matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+    document.querySelectorAll<HTMLElement>("[data-title]").forEach((title) => {
+      const letters = [...title.querySelectorAll<HTMLElement>("i")];
+      let centers: { x: number; y: number }[] = [];
+      let radius = 0;
+      let frame = 0;
+
+      // Positions are read once per visit, so changing weights cannot feed back into them.
+      title.addEventListener("pointerenter", () => {
+        const box = title.getBoundingClientRect();
+        radius = parseFloat(getComputedStyle(title).fontSize) * 1.1;
+        centers = letters.map((el) => {
+          const r = el.getBoundingClientRect();
+          return { x: r.x + r.width / 2 - box.x, y: r.y + r.height / 2 - box.y };
+        });
+      });
+      title.addEventListener("pointermove", (event) => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const box = title.getBoundingClientRect();
+          const x = event.clientX - box.x;
+          const y = event.clientY - box.y;
+          letters.forEach((el, i) => {
+            const c = centers[i];
+            if (!c) return;
+            const near = Math.exp(-((c.x - x) ** 2 + (c.y - y) ** 2) / radius ** 2);
+            el.style.fontWeight = near < 0.02 ? "" : String(Math.round(REST - (REST - LIGHT) * near));
+          });
+        });
+      });
+      title.addEventListener("pointerleave", () => {
+        cancelAnimationFrame(frame);
+        letters.forEach((el) => (el.style.fontWeight = ""));
+      });
+    });
+  }
+</script>

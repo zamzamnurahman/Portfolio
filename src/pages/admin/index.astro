@@ -1,0 +1,22 @@
+---
+/** The CMS. Fields are set in public/admin/config.yml, validation in src/content.config.ts. */
+// To update: change the version, then the hash:
+// curl -s <src> | openssl dgst -sha384 -binary | openssl base64 -A
+const src = "https://unpkg.com/@sveltia/cms@5.26.0/dist/sveltia-cms.js";
+const integrity = "sha384-yojZYRsH75iipQJwcYMysDIKdNct6QJxPe3X+XcI3wkdbY55ZZlVgIWyu3N1EOzp";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>CMS Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link href="/admin/config.yml" type="text/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script is:inline src={src} integrity={integrity} crossorigin="anonymous"></script>
+  </body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "order": 3,
+  "title": "Bonshop",
+  "archived": true,
+  "kind": {
+    "en": "E-commerce for ornamental plants",
+    "id": "E-commerce tanaman hias"
+  },
+  "description": {
+    "en": "An e-commerce app for ornamental plants, from browsing the catalog to checkout.",
+    "id": "Aplikasi e-commerce untuk tanaman hias, dari melihat katalog hingga checkout."
+  },
+  "image": "/img/portfolio/bonshop.png",
+  "tint": "oklch(90% 0.045 145)",
+  "tags": [
+    "Flutter",
+    "E-commerce"
+  ],
+  "detail": {
+    "problem": {
+      "en": "Plants are chosen by eye, and many buyers do not know their names.",
+      "id": "Tanaman dipilih dengan mata, dan banyak pembeli tidak tahu namanya."
+    },
+    "solution": {
+      "en": "A catalog led by photos and plant types, with a short path to the cart.",
+      "id": "Katalog yang mengutamakan foto dan jenis tanaman, dengan jalur singkat ke keranjang."
+    },
+    "context": {
+      "en": "Bonshop sells ornamental plants, from flowering plants to bonsai. A search box alone does not help someone who only knows what they want it to look like. The app had to support browsing first, then make buying quick once something catches the eye.",
+      "id": "Bonshop menjual tanaman hias, dari tanaman bunga hingga bonsai. Kotak pencarian saja tidak membantu orang yang hanya tahu seperti apa tampilan yang diinginkan. Aplikasi ini harus mendukung melihat-lihat dulu, lalu mempercepat pembelian saat ada yang menarik."
+    },
+    "solutions": [
+      {
+        "question": {
+          "en": "How do you find a plant you cannot name?",
+          "id": "Bagaimana mencari tanaman yang tidak diketahui namanya?"
+        },
+        "answer": {
+          "en": "The home screen groups plants by type, such as flowers, bonsai and foliage, and shows each one as a large photo. Search and filters are there for buyers who know what they want.",
+          "id": "Layar utama mengelompokkan tanaman menurut jenis, seperti bunga, bonsai, dan daun, lalu menampilkannya dengan foto besar. Pencarian dan filter tersedia bagi yang sudah tahu keinginannya."
+        }
+      },
+      {
+        "question": {
+          "en": "What helps a buyer decide?",
+          "id": "Apa yang membantu pembeli memutuskan?"
+        },
+        "answer": {
+          "en": "The detail page puts the main photo first, followed by more photos, a quantity control and a description of the plant.",
+          "id": "Halaman detail menampilkan foto utama lebih dulu, lalu foto tambahan, pengatur jumlah, dan deskripsi tanaman."
+        }
+      },
+      {
+        "question": {
+          "en": "How short can the path to buying be?",
+          "id": "Sesingkat apa jalur menuju pembelian?"
+        },
+        "answer": {
+          "en": "Plants can be added to the cart straight from the catalog. In the cart, quantities can be changed next to each item while the total stays in view.",
+          "id": "Tanaman bisa dimasukkan ke keranjang langsung dari katalog. Di keranjang, jumlah bisa diubah di samping setiap barang sementara totalnya tetap terlihat."
+        }
+      }
+    ],
+    "flow": [
+      {
+        "en": "Onboarding",
+        "id": "Perkenalan"
+      },
+      {
+        "en": "Catalog",
+        "id": "Katalog"
+      },
+      {
+        "en": "Plant detail",
+        "id": "Detail tanaman"
+      },
+      {
+        "en": "Cart",
+        "id": "Keranjang"
+      },
+      {
+        "en": "Buy",
+        "id": "Beli"
+      }
+    ]
+  }
+}

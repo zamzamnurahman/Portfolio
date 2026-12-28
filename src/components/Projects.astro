@@ -13,17 +13,19 @@ const t = useTranslations(lang);
 <section id="projects" aria-labelledby="projects-title" class="py-16 sm:py-24">
   <div class="container-page">
     <div class="reveal mb-12 max-w-2xl text-pretty">
-      <h2 id="projects-title" class="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">{t("projects.title")}</h2>
+      <h2 id="projects-title" class="display weight-in text-[clamp(2rem,10vw,3.5rem)] md:max-lg:text-[2.5rem]">{t("projects.title")}</h2>
       <p class="mt-3 text-ink-3 sm:text-lg">{t("projects.subtitle")}</p>
     </div>
 
     <ul class="grid gap-x-8 gap-y-14 md:grid-cols-2">
       {
         projects.map((p, i) => (
-          <li class:list={["reveal group relative flex flex-col", i === 0 && "md:col-span-2"]}>
+          <li id={`project-${p.slug}`} class:list={["reveal group relative flex flex-col", i === 0 && "md:col-span-2"]}>
             <div
-              class:list={["grid h-64 place-items-center overflow-hidden rounded-2xl p-6 sm:h-80", i === 0 && "md:h-[27rem]"]}
-              style={`background:${p.tint}`}
+              data-vt="shot"
+              data-vt-slug={p.slug}
+              class:list={["shot grid h-64 place-items-center overflow-hidden rounded-2xl p-6 sm:h-80", i === 0 && "md:h-[27rem]"]}
+              style={`--tint:${p.tint}`}
             >
               <img
                 src={p.image}
@@ -31,19 +33,19 @@ const t = useTranslations(lang);
                 loading="lazy"
                 decoding="async"
                 class:list={[
-                  "max-h-52 max-w-full object-contain transition-transform duration-500 group-hover:scale-[1.04] sm:max-h-68",
+                  "max-h-52 max-w-full shot-img object-contain sm:max-h-68",
                   i === 0 && "md:max-h-96",
                 ]}
               />
             </div>
-            <h3 class="mt-5 text-xl font-semibold tracking-[-0.02em] sm:text-2xl">
+            <h3 data-vt="title" data-vt-slug={p.slug} class="display mt-6 w-fit text-2xl font-semibold transition-[font-weight] duration-500 ease-out-expo group-focus-within:font-extrabold group-hover:font-extrabold sm:text-3xl">
               <a href={projectPath(lang, p.slug)} class="after:absolute after:inset-0">
                 {p.title}
               </a>
             </h3>
             <p class="mt-2 max-w-2xl leading-relaxed text-pretty text-ink-2">{p.description[lang]}</p>
             <p class="mt-3 text-sm text-ink-3">{p.tags.join(", ")}</p>
-            <p class="mt-3 text-sm font-semibold text-accent-ink underline-offset-4 group-hover:underline">{t("projects.read")}</p>
+            <p class="mt-3 text-sm font-semibold text-accent-ink"><span class="sweep">{t("projects.read")}</span><span class="nudge" aria-hidden="true">→</span></p>
           </li>
         ))
       }

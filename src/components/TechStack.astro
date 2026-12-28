@@ -1,0 +1,37 @@
+---
+import { stack } from "../data/stack";
+import { useTranslations, type Lang } from "../i18n/ui";
+import SectionHeading from "./SectionHeading.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section id="stack" aria-labelledby="stack-title" class="overflow-x-clip py-20 sm:py-28">
+  <div class="container-page">
+    <SectionHeading id="stack-title" title={t("stack.title")} subtitle={t("stack.subtitle")} class="mb-6" />
+
+    <!-- A plain wrapped list without JS or with reduced motion; otherwise the chips drop into a pile. -->
+    <ul role="list" class="pit flex flex-wrap gap-3 sm:gap-4" data-pit>
+      {
+        stack.map((tech) => (
+          <li class="chip flex shrink-0 items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[0_1px_0_var(--color-line-2)] sm:px-6 sm:py-4">
+            <img src={tech.icon} alt="" width="36" height="36" draggable="false" class:list={["size-7 sm:size-9", tech.mono && "dark:invert"]} />
+            <span class="display text-xl whitespace-nowrap sm:text-3xl">{tech.name}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { startPile } from "../scripts/pile";
+
+  const pit = document.querySelector<HTMLElement>("[data-pit]");
+  if (pit) startPile(pit);
+</script>

@@ -1,6 +1,7 @@
 ---
-import { profile } from "../data/profile";
+import { profile, socials } from "../data/profile";
 import { useTranslations, type Lang } from "../i18n/ui";
+import TypePhone from "./TypePhone.astro";
 
 interface Props {
   lang: Lang;
@@ -9,18 +10,36 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const year = new Date().getFullYear();
-const link = "font-medium text-ink-2 underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink-4";
+const link = "sweep font-medium text-ink-2 transition-colors [--sweep-base:var(--color-line)] hover:text-ink";
 ---
 
-<footer class="border-t border-line py-10">
-  <div class="container-page flex flex-col gap-4 text-sm text-ink-3 sm:flex-row sm:items-center sm:justify-between">
-    <p>© {year} {profile.name}</p>
-    <p>
-      {t("footer.built")}{" "}
-      <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class={link}>Astro</a>{" "}
-      {t("footer.and")}{" "}
-      <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class={link}>Tailwind</a>.
-    </p>
-    <a href="#top" class={link}>{t("footer.top")} ↑</a>
+<footer class="overflow-clip border-t border-line py-16 sm:py-20">
+  <div class="container-page grid gap-14 md:grid-cols-[1fr_auto_1fr] md:gap-10">
+    <ul class="focus-list flex flex-wrap content-start gap-x-7 gap-y-3 md:flex-col md:gap-y-4" aria-label={t("hero.connect")}>
+      {
+        socials.map((s) => (
+          <li>
+            <a href={s.href} target="_blank" rel="noopener noreferrer" class="footer-link display text-2xl lg:text-3xl">
+              {/* The hidden bold copy keeps the width, so neighbours stay put when the weight changes. */}
+              <span>{s.label}</span>
+              <span aria-hidden="true" class="invisible font-extrabold">{s.label}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <TypePhone lang={lang} class="w-[17rem] justify-self-center lg:w-[19rem]" />
+
+    <div class="scroll-footer flex flex-col items-start gap-4 text-sm text-ink-3 md:items-end md:self-end md:text-right">
+      <a href="#top" class={link}>{t("footer.top")} ↑</a>
+      <p>
+        {t("footer.built")}{" "}
+        <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class={link}>Astro</a>{" "}
+        {t("footer.and")}{" "}
+        <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" class={link}>Tailwind</a>.
+      </p>
+      <p>© {year} {profile.name}</p>
+    </div>
   </div>
 </footer>

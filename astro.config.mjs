@@ -9,6 +9,8 @@ export default defineConfig({
     locales: ["en", "id"],
     routing: { prefixDefaultLocale: false },
   },
+  // Fetch pages on hover, so the page transitions start without a wait.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   vite: {
     plugins: [tailwindcss()],
   },

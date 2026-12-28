@@ -1,9 +1,11 @@
 ---
 import Base from "../layouts/Base.astro";
+import { profile } from "../data/profile";
 import { projects, type Project } from "../data/projects";
 import { homePath, projectPath, useTranslations, type Lang } from "../i18n/ui";
 import ProjectSection from "./ProjectSection.astro";
 import Draft from "./Draft.astro";
+import Title from "./Title.astro";
 import Footer from "./Footer.astro";
 import Navbar from "./Navbar.astro";
 
@@ -22,19 +24,19 @@ const dev = import.meta.env.DEV;
 
 <Base
   lang={lang}
-  title={`${project.title} | Zamzam Nurahman`}
+  title={`${project.title} | ${profile.name}`}
   description={project.description[lang]}
   path={path}
 >
   <Navbar lang={lang} path={path} />
-  <main class="container-page pt-28 sm:pt-36">
-    <a href={`${homePath(lang)}#projects`} class="text-sm font-medium text-ink-3 underline-offset-4 hover:text-ink hover:underline">
-      ← {t("project.back")}
+  <main class="container-page overflow-x-clip pt-28 sm:pt-36">
+    <a href={`${homePath(lang)}#project-${project.slug}`} class="group text-sm font-medium text-ink-3 transition-colors hover:text-ink">
+      <span class="nudge nudge-back" aria-hidden="true">←</span> <span class="sweep">{t("project.back")}</span>
     </a>
 
     <header class="mt-8">
-      <h1 class="text-4xl font-semibold tracking-[-0.035em] sm:text-6xl">{project.title}</h1>
-      <p class="mt-4 max-w-2xl text-lg text-pretty text-ink-3 sm:text-xl">{project.description[lang]}</p>
+      <Title lines={[project.title]} slug={project.slug} class="w-fit text-[clamp(2.3rem,9vw,5.6rem)]" />
+      <p class="mt-6 max-w-2xl text-lg text-pretty text-ink-3 sm:text-xl">{project.description[lang]}</p>
       <p class="mt-5 text-sm text-ink-3">
         {project.tags.join(", ")}
         {
@@ -43,7 +45,7 @@ const dev = import.meta.env.DEV;
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              class="ml-4 font-semibold text-accent-ink underline underline-offset-4"
+              class="ml-4 sweep font-semibold text-accent-ink [--sweep-base:var(--color-line)]"
             >
               {t("project.visit")} ↗
             </a>
@@ -53,13 +55,15 @@ const dev = import.meta.env.DEV;
     </header>
 
     <div
-      class="mt-10 mb-14 grid place-items-center overflow-hidden rounded-3xl p-6 sm:p-12"
-      style={`background:${project.tint}`}
+      data-vt="shot"
+      data-vt-slug={project.slug}
+      class="shot group mt-10 mb-14 grid place-items-center overflow-hidden rounded-3xl p-6 sm:p-12"
+      style={`--tint:${project.tint}`}
     >
       <img
         src={project.image}
         alt={t("project.imageAlt").replace("{title}", project.title)}
-        class="max-h-[22rem] max-w-full object-contain sm:max-h-[32rem]"
+        class="shot-img max-h-[22rem] max-w-full object-contain sm:max-h-[32rem]"
       />
     </div>
 
@@ -90,7 +94,7 @@ const dev = import.meta.env.DEV;
     }
 
     <ProjectSection id="process" title={t("project.process")}>
-      <ul class="grid gap-9">
+      <ul class="focus-list grid gap-9">
         {
           detail.solutions.map((s) => (
             <li>
@@ -106,11 +110,11 @@ const dev = import.meta.env.DEV;
       <ol>
         {
           detail.flow.map((step, i) => (
-            <li class="group/step relative flex gap-4 pb-6 last:pb-0">
-              <span aria-hidden="true" class="absolute top-7 bottom-0 left-3.5 w-px bg-line group-last/step:hidden" />
+            <li class="step group/step relative flex gap-4 pb-6 last:pb-0">
+              <span aria-hidden="true" class="step-line absolute top-7 bottom-0 left-3.5 w-px bg-line group-last/step:hidden" />
               <span
                 aria-hidden="true"
-                class="relative grid size-7 shrink-0 place-items-center rounded-full bg-ink text-xs font-semibold text-white tabular-nums"
+                class="step-dot relative grid size-7 shrink-0 place-items-center rounded-full bg-accent-fill text-xs font-semibold text-white tabular-nums"
               >
                 {i + 1}
               </span>
@@ -125,7 +129,7 @@ const dev = import.meta.env.DEV;
       (detail.decisions?.length || dev) && (
         <ProjectSection id="decisions" title={t("project.decisions")}>
           {detail.decisions?.length ? (
-            <ul class="grid gap-9">
+            <ul class="focus-list grid gap-9">
               {detail.decisions.map((d) => (
                 <li>
                   <h3 class="text-lg font-semibold">{d.choice[lang]}</h3>
@@ -170,15 +174,19 @@ const dev = import.meta.env.DEV;
       )
     }
 
-    <nav aria-label={t("project.next")} class="border-t border-line py-14">
-      <a href={projectPath(lang, next.slug)} class="group block">
-        <span class="text-sm text-ink-3">{t("project.next")}</span>
-        <span class="mt-1 block text-2xl font-semibold tracking-[-0.02em] underline-offset-4 group-hover:underline sm:text-3xl">
-          {next.title} →
-        </span>
-        <span class="mt-2 block max-w-xl text-ink-3">{next.kind[lang]}</span>
-      </a>
-    </nav>
+    {
+      projects.length > 1 && (
+        <nav aria-label={t("project.next")} class="draw-line py-14">
+          <a href={projectPath(lang, next.slug)} class="group block">
+            <span class="text-sm text-ink-3">{t("project.next")}</span>
+            <span class="display mt-2 block text-3xl font-semibold transition-[font-weight] duration-500 ease-out-expo group-hover:font-extrabold group-focus-visible:font-extrabold sm:text-5xl">
+              <span class="inline-block" data-vt="title" data-vt-slug={next.slug}>{next.title}</span> <span class="nudge" aria-hidden="true">→</span>
+            </span>
+            <span class="mt-2 block max-w-xl text-ink-3">{next.kind[lang]}</span>
+          </a>
+        </nav>
+      )
+    }
   </main>
   <Footer lang={lang} />
 </Base>
