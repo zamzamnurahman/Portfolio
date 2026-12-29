@@ -107,7 +107,12 @@
     },
     {
       "name": "Git",
-      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original-wordmark.svg",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg",
+      "mono": false
+    },
+    {
+      "name": "Claude",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/claude/claude-original.svg",
       "mono": false
     }
   ]
