@@ -79,6 +79,36 @@
       "name": "Supabase",
       "icon": "/img/stack/pasted-image-1798515407108.png",
       "mono": false
+    },
+    {
+      "name": "Android Studio",
+      "icon": "/img/stack/androidstudio-original.svg",
+      "mono": false
+    },
+    {
+      "name": "Xcode",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/xcode/xcode-original.svg",
+      "mono": false
+    },
+    {
+      "name": "Sqlite",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sqlite/sqlite-original.svg",
+      "mono": false
+    },
+    {
+      "name": "Postgresql",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg",
+      "mono": false
+    },
+    {
+      "name": "Mysql",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original-wordmark.svg",
+      "mono": false
+    },
+    {
+      "name": "Git",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original-wordmark.svg",
+      "mono": false
     }
   ]
 }
