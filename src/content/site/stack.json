@@ -72,12 +72,12 @@
     },
     {
       "name": "Firebase",
-      "icon": "/img/stack/pasted-image-1798515380746.png",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/firebase/firebase-original.svg",
       "mono": false
     },
     {
       "name": "Supabase",
-      "icon": "/img/stack/pasted-image-1798515407108.png",
+      "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/supabase/supabase-original.svg",
       "mono": false
     },
     {
