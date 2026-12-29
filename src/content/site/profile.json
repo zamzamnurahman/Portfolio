@@ -24,8 +24,8 @@
     "id": "aplikasi"
   },
   "intro": {
-    "en": "About three years of building Android, iOS and Flutter apps. I currently develop a white-label mobile booking engine for 59 hotels at PT Sarana Digital Ritel.",
-    "id": "Sekitar tiga tahun membangun aplikasi Android, iOS, dan Flutter. Saat ini saya mengembangkan mobile booking engine white-label untuk 59 hotel di PT Sarana Digital Ritel."
+    "en": "I have spent about three years building Android, iOS, and Flutter applications. To date, I have developed over 60 applications that are currently in production.",
+    "id": "Sekitar tiga tahun membangun aplikasi Android, iOS, dan Flutter. Saat ini saya mengembangkan lebih dari 60 lebih aplikasi production."
   },
   "aboutLead": {
     "en": "I'm a mobile software engineer based in Bandung, Indonesia, focused on clean architecture and smooth UX.",
@@ -76,18 +76,6 @@
       "handle": "@zamznn",
       "href": "https://www.instagram.com/zamznn/",
       "icon": "instagram"
-    },
-    {
-      "label": "X / Twitter",
-      "handle": "@zamzamnurahman",
-      "href": "https://twitter.com/zamzamnurahman",
-      "icon": "x"
-    },
-    {
-      "label": "Facebook",
-      "handle": "Zamzam Nurahman",
-      "href": "https://www.facebook.com/zamzamnrrahman.zamzamnrrahman/",
-      "icon": "facebook"
     }
   ]
 }
