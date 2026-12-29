@@ -9,7 +9,7 @@ backend:
   auth_methods: [token]
 
 app_title: CMS Portfolio
-site_url: https://zamzamnurahman-portfolio.web.app
+site_url: https://zamzamnurahman.web.app
 logo:
   src: /favicon.svg
 

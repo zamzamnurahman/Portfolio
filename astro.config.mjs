@@ -3,7 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://zamzamnurahman-portfolio.web.app",
+  site: "https://zamzamnurahman.web.app",
   i18n: {
     defaultLocale: "en",
     locales: ["en", "id"],
