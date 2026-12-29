@@ -8,7 +8,7 @@ Situs statis dengan Astro dan Tailwind, di Firebase Hosting. Isinya diatur lewat
    - Repository access: hanya `Portfolio`
    - Permissions: **Contents: Read and write**
    - Beri tanggal kedaluwarsa, dan jangan bagikan token ini.
-2. Buka <https://zamzamnurahman-portfolio.web.app/admin/>, pilih **Sign In Using Access Token**, lalu tempel tokennya. Token disimpan di browser itu, jadi jangan login di komputer bersama.
+2. Buka <https://zamzamnurahman.web.app/admin/>, pilih **Sign In Using Access Token**, lalu tempel tokennya. Token disimpan di browser itu, jadi jangan login di komputer bersama.
 3. Edit, lalu **Save**. Perubahan menjadi commit di `main`, dan situs diperbarui setelah GitHub Actions selesai.
 
 Kalau situs tidak berubah, buka tab **Actions** di GitHub. Konten yang tidak valid menghentikan build, dan versi live tetap yang lama.
