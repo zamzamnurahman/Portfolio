@@ -69,6 +69,16 @@
       "name": "Flutterflow",
       "icon": "/img/stack/pasted-image-1798514141414.png",
       "mono": false
+    },
+    {
+      "name": "Firebase",
+      "icon": "/img/stack/pasted-image-1798515380746.png",
+      "mono": false
+    },
+    {
+      "name": "Supabase",
+      "icon": "/img/stack/pasted-image-1798515407108.png",
+      "mono": false
     }
   ]
 }
